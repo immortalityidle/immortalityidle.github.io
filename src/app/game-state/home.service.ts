@@ -1441,6 +1441,7 @@ export class HomeService {
         }
         this.characterService.status.health.value -= 20;
         this.characterService.updateMoney(0, true);
+        this.characterService.checkForDeath();
       } else {
         this.characterService.updateMoney(0 - totalCost);
       }
