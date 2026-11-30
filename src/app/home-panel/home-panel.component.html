@@ -29,7 +29,7 @@
           }
           @if (homeService.displayHome.upgradable()) {
             <mat-icon (click)="homeService.upgradeToNextHome()" class="iconButton" aria-label="Upgrade Home" aria-hidden="false"
-              tooltip="{{homeService.displayHome.upgradeTooltip()}}">
+              tooltip="{{homeService.displayHome.upgradeTooltip()}}<br>A better home will require {{homeService.displayHome.nextHomeCost() | displayPrice}} taels, {{homeService.displayHome.nextHomeLandRequired() | bigNumber}} land, and cost you {{homeService.displayHome.nextHomeCostPerDay() | displayPrice}} tael(s) per day in upkeep.">
               add_home
             </mat-icon>
             <mat-icon (click)="homeService.buyLand(1)" class="iconButton" aria-label="Purchase Land" aria-hidden="false"
@@ -66,7 +66,7 @@
     }
     <div>
       @if (!hellService.inHell() && !characterService.god()) {
-        <div class="homeInfo"><span>It costs {{homeService.displayHome.costPerDay() | bigNumber}} {{homeService.displayHome.costPerDay() === 1 ? "tael" : "taels"}} per day to maintain your home</span></div>
+        <div class="homeInfo"><span>It costs {{homeService.displayHome.costPerDay() | displayPrice}} {{homeService.displayHome.costPerDay() === 1 ? "tael" : "taels"}} per day to maintain your home</span></div>
       }
 
       @if (homeService.displayHome.hasFurniture() && (!hellService.inHell() || homeService.hellHome())) {

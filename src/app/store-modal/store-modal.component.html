@@ -15,7 +15,7 @@
               }
             </div>
             <div>{{landItem.name | titlecase}}</div>
-            <div>$ {{landItem.value | bigNumber}}</div>
+            <div>$ {{landItem.value | displayPrice}}</div>
           </div>
         </div>
 
@@ -31,7 +31,7 @@
                 }
               </div>
               <div>{{item.name | titlecase}}</div>
-              <div>$ {{item.value * 2 | bigNumber}}</div>
+              <div>$ {{item.value * 10 | displayPrice}}</div>
             </div>
           </div>
         }

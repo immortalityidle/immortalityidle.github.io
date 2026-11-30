@@ -8,7 +8,7 @@ import { CharacterService } from '../game-state/character.service';
 import { NgClass, NgOptimizedImage, TitleCasePipe } from '@angular/common';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
 import { MainLoopService } from '../game-state/main-loop.service';
-import { BigNumberPipe } from '../pipes';
+import { DisplayPricePipe } from '../pipes';
 import { MatIcon } from '@angular/material/icon';
 import { MatDialogClose } from '@angular/material/dialog';
 
@@ -19,7 +19,7 @@ import { MatDialogClose } from '@angular/material/dialog';
   imports: [
     forwardRef(() => NgClass),
     forwardRef(() => TitleCasePipe),
-    forwardRef(() => BigNumberPipe),
+    forwardRef(() => DisplayPricePipe),
     forwardRef(() => TooltipDirective),
     forwardRef(() => NgOptimizedImage),
     MatIcon,
@@ -82,7 +82,7 @@ export class StoreModalComponent {
       this.landItem.value = this.homeService.landPrice;
     } else {
       const price = this.purchaseQuantity * item.value * 10;
-      if (this.characterService.money > price) {
+      if (this.characterService.checkMoney(price)) {
         this.inventoryService.addItem(item, this.purchaseQuantity);
         this.characterService.updateMoney(0 - price);
       }

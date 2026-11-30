@@ -1,5 +1,6 @@
-import { Pipe, PipeTransform } from '@angular/core';
+import { Injector, Pipe, PipeTransform } from '@angular/core';
 import { MainLoopService } from './game-state/main-loop.service';
+import { CharacterService } from './game-state/character.service';
 
 @Pipe({ name: 'floor' })
 export class FloorPipe implements PipeTransform {
@@ -64,5 +65,23 @@ export class BigNumberPipe implements PipeTransform {
     } else {
       return value.toPrecision(3);
     }
+  }
+}
+
+@Pipe({ name: 'displayPrice' })
+export class DisplayPricePipe implements PipeTransform {
+  private bigNumberPipe: BigNumberPipe;
+
+  constructor(private injector: Injector, public characterService: CharacterService) {
+    this.bigNumberPipe = this.injector.get(BigNumberPipe);
+  }
+
+  /**
+   *
+   * @param value
+   * @returns {string}
+   */
+  transform(value: number): string {
+    return this.bigNumberPipe.transform(value / this.characterService.displayPriceDivider());
   }
 }

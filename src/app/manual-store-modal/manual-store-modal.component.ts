@@ -4,7 +4,7 @@ import { Item } from '../game-state/inventory.service';
 import { NgClass, TitleCasePipe } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
-import { BigNumberPipe } from '../pipes';
+import { DisplayPricePipe } from '../pipes';
 import { MatDialogClose } from '@angular/material/dialog';
 
 @Component({
@@ -15,7 +15,7 @@ import { MatDialogClose } from '@angular/material/dialog';
     forwardRef(() => NgClass),
     forwardRef(() => MatIcon),
     forwardRef(() => TitleCasePipe),
-    forwardRef(() => BigNumberPipe),
+    forwardRef(() => DisplayPricePipe),
     forwardRef(() => TooltipDirective),
     MatDialogClose,
   ],

@@ -184,7 +184,7 @@ export class FarmService {
       for (const field of this.fields) {
         upkeepCosts += field.upkeepCost || 0;
       }
-      if (this.characterService.money >= upkeepCosts) {
+      if (this.characterService.checkMoney(upkeepCosts)) {
         this.characterService.updateMoney(0 - upkeepCosts);
         this.ageFields();
       } else {

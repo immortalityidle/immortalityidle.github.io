@@ -34,14 +34,16 @@
   <div>
     <span class="headerLine" >
       Headquarters: 
-      <mat-icon tooltip="{{followerService.hqs[followerService.hq].description}}{{followerService.leftoverHQCostDisplay()}}">
+      <mat-icon tooltip="{{followerService.hqs[followerService.hq].description}}<br>
+      Costs {{followerService.hqs[followerService.hq].moneyPerDay | displayPrice}} Taels per day<br>
+      {{followerService.leftoverHQCostDisplay()}}">
         help
       </mat-icon>
       {{followerService.hqs[followerService.hq].name}}
     </span>
     @if (followerService.hqs[followerService.hq].upgradeMoneyCost !== 0) {
       <mat-icon class="iconButton optionsIcon" (click)="followerService.upgradeHQ()" aria-label="Upgrade Headquarters" aria-hidden="false"
-        [tooltip]="followerService.hqs[followerService.hq].upgradeTooltip">
+        tooltip="Upgrade for {{followerService.hqs[followerService.hq].upgradeMoneyCost | displayPrice}} Taels and {{followerService.hqs[followerService.hq].upgradeLandCost | bigNumber}} land">
         keyboard_double_arrow_up
       </mat-icon>
     }
@@ -96,7 +98,7 @@
       </div>
     @for (follower of followerService.followers; track follower) {
       <div class="followerLine" tooltip="{{follower.name}} is a level {{follower.power}} {{follower.job | titlecase}}.<br>{{followerService.jobs[follower.job].description}}<br>
-        {{follower.name}} has followed you for {{follower.age / 365 | bigNumber}} years and will serve for another {{(follower.lifespan - follower.age) / 365 | bigNumber}} more years.<br>Daily cost: {{follower.cost | bigNumber}}">
+        {{follower.name}} has followed you for {{follower.age / 365 | bigNumber}} years and will serve for another {{(follower.lifespan - follower.age) / 365 | bigNumber}} more years.<br>Daily cost: {{follower.cost | displayPrice}}">
         <span class="followerName followerCell">
           {{follower.name | titlecase}}
         </span>

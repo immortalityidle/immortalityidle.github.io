@@ -5,7 +5,7 @@ import { MatDialogClose, MatDialogRef } from '@angular/material/dialog';
 import { CharacterService } from '../game-state/character.service';
 import { TitleCasePipe } from '@angular/common';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
-import { BigNumberPipe } from '../pipes';
+import { DisplayPricePipe } from '../pipes';
 import { MatIcon } from '@angular/material/icon';
 
 @Component({
@@ -14,7 +14,7 @@ import { MatIcon } from '@angular/material/icon';
   styleUrls: ['./workstation-selection-modal.component.less', '../app.component.less'],
   imports: [
     forwardRef(() => TitleCasePipe),
-    forwardRef(() => BigNumberPipe),
+    forwardRef(() => DisplayPricePipe),
     forwardRef(() => TooltipDirective),
     MatIcon,
     MatDialogClose,
@@ -34,7 +34,7 @@ export class WorkstationSelectionModalComponent {
       return;
     }
 
-    if (this.characterService.money > workstation.setupCost) {
+    if (this.characterService.checkMoney(workstation.setupCost)) {
       this.characterService.updateMoney(0 - workstation.setupCost);
       this.homeService.addWorkstation(workstation.id);
       this.dialogRef.close();

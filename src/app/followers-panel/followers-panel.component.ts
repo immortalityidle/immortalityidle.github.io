@@ -7,7 +7,7 @@ import { GameStateService } from '../game-state/game-state.service';
 import { NgClass, NgOptimizedImage, TitleCasePipe } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
-import { BigNumberPipe, CamelToTitlePipe } from '../pipes';
+import { BigNumberPipe, CamelToTitlePipe, DisplayPricePipe } from '../pipes';
 import { InventoryService } from '../game-state/inventory.service';
 import { CdkDrag, CdkDragMove, CdkDragRelease, CdkDropList } from '@angular/cdk/drag-drop';
 import { AppService } from '../app.service';
@@ -24,6 +24,7 @@ import { AppService } from '../app.service';
     forwardRef(() => TitleCasePipe),
     forwardRef(() => CamelToTitlePipe),
     forwardRef(() => BigNumberPipe),
+    forwardRef(() => DisplayPricePipe),
     forwardRef(() => TooltipDirective),
     forwardRef(() => NgOptimizedImage),
   ],

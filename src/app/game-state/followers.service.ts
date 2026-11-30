@@ -50,7 +50,6 @@ export interface HQ {
   experiencePerDay: number;
   upgradeMoneyCost: number;
   upgradeLandCost: number;
-  upgradeTooltip: string;
   administratorsRequired: number;
   administratorLevel: number;
   inputs: number;
@@ -224,7 +223,6 @@ export class FollowersService {
       bonusFreeFollowers: 0,
       maxLevelIncrease: 0,
       experiencePerDay: 0,
-      upgradeTooltip: 'Upgrade for 100 Taels and 10 land.',
       upgradeMoneyCost: 100,
       upgradeLandCost: 10,
       administratorsRequired: 0,
@@ -233,8 +231,7 @@ export class FollowersService {
     },
     {
       name: 'Meeting Hut',
-      description:
-        'A small hut where your followers can rest.<br>Costs 10 Taels per day and one food item per follower.',
+      description: 'A small hut where your followers can rest.<br>Requires one food item per follower per day.',
       moneyPerDay: 10,
       gemsPerDay: 0,
       foodPerDay: 1,
@@ -243,8 +240,6 @@ export class FollowersService {
       bonusFreeFollowers: 0,
       maxLevelIncrease: 1,
       experiencePerDay: 1,
-      upgradeTooltip:
-        'Upgrade for 10000 Taels and 100 land.<br>The next headquarters will require an administrator follower.',
       upgradeMoneyCost: 10000,
       upgradeLandCost: 100,
       administratorsRequired: 0,
@@ -254,7 +249,7 @@ export class FollowersService {
     {
       name: 'Simple School',
       description:
-        'A simple school where your followers can rest and train.<br>Costs 1,000 Taels, one food item per follower, and 1 level 1 gem or equivalent spirit energy (from raw spirit energy or higher quality gems) per day.<br>Requires an administrator follower to run it.',
+        'A simple school where your followers can rest and train.<br>Requires one food item per follower, and 1 level 1 gem or equivalent spirit energy (from raw spirit energy or higher quality gems) per day.<br>Requires an administrator follower to run it.',
       moneyPerDay: 1000,
       gemsPerDay: 1,
       foodPerDay: 1,
@@ -263,7 +258,6 @@ export class FollowersService {
       bonusFreeFollowers: 1,
       maxLevelIncrease: 5,
       experiencePerDay: 5,
-      upgradeTooltip: 'Upgrade for 1,000,000 Taels and 1000 land.',
       upgradeMoneyCost: 1000000,
       upgradeLandCost: 1000,
       administratorsRequired: 1,
@@ -273,7 +267,7 @@ export class FollowersService {
     {
       name: 'Training Center',
       description:
-        'A school where your followers rest and train.<br>Costs 100,000 Taels, two food items per follower, and 1000 level 1 gems or equivalent spirit energy (from raw spirit energy or higher quality gems) per day.<br>Requires a level 10 administrator follower to run it.',
+        'A school where your followers rest and train.<br>Requires two food items per follower, and 1000 level 1 gems or equivalent spirit energy (from raw spirit energy or higher quality gems) per day.<br>Requires a level 10 administrator follower to run it.',
       moneyPerDay: 100000,
       gemsPerDay: 1000,
       foodPerDay: 2,
@@ -282,12 +276,6 @@ export class FollowersService {
       bonusFreeFollowers: 1,
       maxLevelIncrease: 10,
       experiencePerDay: 10,
-      upgradeTooltip:
-        'Upgrade for ' +
-        this.bigNumberPipe.transform(100000000) +
-        ' Taels and ' +
-        this.bigNumberPipe.transform(10000) +
-        ' land',
       upgradeMoneyCost: 100000000,
       upgradeLandCost: 10000,
       administratorsRequired: 1,
@@ -297,9 +285,7 @@ export class FollowersService {
     {
       name: 'Elite Academy',
       description:
-        'An elite school where your followers rest and train.<br>Costs ' +
-        this.bigNumberPipe.transform(1e10) +
-        ' Taels, three food items per follower, and ' +
+        'An elite school where your followers rest and train.<br>Requires three food items per follower and ' +
         this.bigNumberPipe.transform(1e6) +
         ' level 1 gems or equivalent spirit energy (from raw spirit energy or higher quality gems) per day.<br>Requires a level 20 administrator follower to run it.',
       moneyPerDay: 1e10,
@@ -310,12 +296,6 @@ export class FollowersService {
       bonusFreeFollowers: 2,
       maxLevelIncrease: 20,
       experiencePerDay: 50,
-      upgradeTooltip:
-        'Upgrade for ' +
-        this.bigNumberPipe.transform(1e12) +
-        ' Taels and ' +
-        this.bigNumberPipe.transform(1e6) +
-        ' land',
       upgradeMoneyCost: 1e12,
       upgradeLandCost: 1e6,
       administratorsRequired: 1,
@@ -325,9 +305,7 @@ export class FollowersService {
     {
       name: 'Sect Compound',
       description:
-        'An elaborate compound where your followers rest and train.<br>Costs ' +
-        this.bigNumberPipe.transform(1e13) +
-        ' Taels, one proper meal per follower, and ' +
+        'An elaborate compound where your followers rest and train.<br>Requires one proper meal per follower and ' +
         this.bigNumberPipe.transform(1e12) +
         ' level 1 gems or equivalent spirit energy (from raw spirit energy or higher quality gems) per day.<br>Requires a level 50 administrator follower to run it.',
       moneyPerDay: 1e13,
@@ -338,12 +316,6 @@ export class FollowersService {
       bonusFreeFollowers: 2,
       maxLevelIncrease: 50,
       experiencePerDay: 100,
-      upgradeTooltip:
-        'Upgrade for ' +
-        this.bigNumberPipe.transform(1e15) +
-        ' Taels and ' +
-        this.bigNumberPipe.transform(1e7) +
-        ' land',
       upgradeMoneyCost: 1e15,
       upgradeLandCost: 1e7,
       administratorsRequired: 1,
@@ -353,9 +325,7 @@ export class FollowersService {
     {
       name: 'Sprawling Campus',
       description:
-        'A huge campus where your followers rest and train.<br>Costs ' +
-        this.bigNumberPipe.transform(1e16) +
-        ' Taels, two proper meals per follower, and ' +
+        'A huge campus where your followers rest and train.<br>Requires two proper meals per follower and ' +
         this.bigNumberPipe.transform(1e25) +
         ' level 1 gems or equivalent spirit energy (from raw spirit energy or higher quality gems) per day.<br>Requires a level 100 administrator follower to run it.',
       moneyPerDay: 1e16,
@@ -366,12 +336,6 @@ export class FollowersService {
       bonusFreeFollowers: 3,
       maxLevelIncrease: 100,
       experiencePerDay: 200,
-      upgradeTooltip:
-        'Upgrade for ' +
-        this.bigNumberPipe.transform(1e18) +
-        ' Taels and ' +
-        this.bigNumberPipe.transform(1e8) +
-        ' land',
       upgradeMoneyCost: 1e18,
       upgradeLandCost: 1e8,
       administratorsRequired: 1,
@@ -381,9 +345,7 @@ export class FollowersService {
     {
       name: 'Fortified Stronghold',
       description:
-        'A powerful fortress where your followers rest and train.<br>Costs ' +
-        this.bigNumberPipe.transform(1e20) +
-        ' Taels, three proper meals per follower, and ' +
+        'A powerful fortress where your followers rest and train.<br>Requires three proper meals per follower and ' +
         this.bigNumberPipe.transform(1e38) +
         ' level 1 gems or equivalent spirit energy (from raw spirit energy or higher quality gems) per day.<br>Requires 2 level 100 administrators to run it.',
       moneyPerDay: 1e20,
@@ -394,12 +356,6 @@ export class FollowersService {
       bonusFreeFollowers: 4,
       maxLevelIncrease: 200,
       experiencePerDay: 300,
-      upgradeTooltip:
-        'Upgrade for ' +
-        this.bigNumberPipe.transform(1e24) +
-        ' Taels and ' +
-        this.bigNumberPipe.transform(1e9) +
-        ' land',
       upgradeMoneyCost: 1e24,
       upgradeLandCost: 1e9,
       administratorsRequired: 2,
@@ -409,9 +365,7 @@ export class FollowersService {
     {
       name: 'Mighty Citadel',
       description:
-        'An immense citadel where your followers rest and train.<br>Costs ' +
-        this.bigNumberPipe.transform(1e26) +
-        ' Taels, five proper meals per follower, and ' +
+        'An immense citadel where your followers rest and train.<br>Requires five proper meals per follower and ' +
         this.bigNumberPipe.transform(1e50) +
         ' level 1 gems or equivalent spirit energy (from raw spirit energy or higher quality gems) per day.<br>Requires 4 level 100 administrators to run it.',
       moneyPerDay: 1e26,
@@ -422,7 +376,6 @@ export class FollowersService {
       bonusFreeFollowers: 5,
       maxLevelIncrease: 300,
       experiencePerDay: 500,
-      upgradeTooltip: '',
       upgradeMoneyCost: 0,
       upgradeLandCost: 0,
       administratorsRequired: 4,
@@ -920,7 +873,7 @@ export class FollowersService {
           return;
         }
         const cost = 1e6 * burnerPower;
-        if (this.characterService.money < cost) {
+        if (!this.characterService.checkMoney(cost)) {
           return;
         }
         this.characterService.updateMoney(0 - cost);
@@ -1353,7 +1306,7 @@ export class FollowersService {
         }
         this.updateFollowerTotalPower();
       } else if (
-        this.characterService.money < listToHandle[i].cost * daysElapsed &&
+        !this.characterService.checkMoney(listToHandle[i].cost * daysElapsed) &&
         !this.hellService?.inHell() &&
         !this.characterService.god()
       ) {
@@ -1490,7 +1443,7 @@ export class FollowersService {
       return;
     }
     let effectiveHQLevel = this.hq;
-    while (effectiveHQLevel >= 0 && this.characterService.money < this.hqs[effectiveHQLevel].moneyPerDay) {
+    while (effectiveHQLevel >= 0 && !this.characterService.checkMoney(this.hqs[effectiveHQLevel].moneyPerDay)) {
       effectiveHQLevel--;
     }
     if (effectiveHQLevel < 0) {
@@ -2334,7 +2287,7 @@ export class FollowersService {
   }
 
   upgradeHQ() {
-    if (this.characterService.money < this.hqs[this.hq].upgradeMoneyCost) {
+    if (!this.characterService.checkMoney(this.hqs[this.hq].upgradeMoneyCost)) {
       this.logService.log(LogTopic.EVENT, "You don't have enough money to upgrade your headquarters.");
       return;
     }
@@ -2342,7 +2295,7 @@ export class FollowersService {
       this.logService.log(LogTopic.EVENT, "You don't have enough land to upgrade your headquarters.");
       return;
     }
-    this.characterService.money -= this.hqs[this.hq].upgradeMoneyCost;
+    this.characterService.updateMoney(0 - this.hqs[this.hq].upgradeMoneyCost);
     if (this.homeService.home) {
       this.homeService.land -= this.hqs[this.hq].upgradeLandCost;
     }

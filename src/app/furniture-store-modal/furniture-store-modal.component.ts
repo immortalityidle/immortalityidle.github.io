@@ -7,7 +7,7 @@ import { ItemRepoService } from '../game-state/item-repo.service';
 import { GameStateService } from '../game-state/game-state.service';
 import { TitleCasePipe } from '@angular/common';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
-import { BigNumberPipe } from '../pipes';
+import { DisplayPricePipe } from '../pipes';
 import { MatIcon } from '@angular/material/icon';
 import { MatDialogClose } from '@angular/material/dialog';
 
@@ -18,7 +18,7 @@ import { MatDialogClose } from '@angular/material/dialog';
   imports: [
     forwardRef(() => TitleCasePipe),
     forwardRef(() => TooltipDirective),
-    forwardRef(() => BigNumberPipe),
+    forwardRef(() => DisplayPricePipe),
     MatIcon,
     MatDialogClose,
   ],

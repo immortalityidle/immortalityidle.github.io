@@ -4546,7 +4546,7 @@ export class ActivityService {
         }
         const gemToCreate = this.inventoryService.generateSpiritGem(creationPower);
         const price = gemToCreate.value * creationQuantity * 10;
-        if (this.characterService.money >= price) {
+        if (this.characterService.checkMoney(price)) {
           this.characterService.updateMoney(0 - price);
           this.inventoryService.addItem(gemToCreate, creationQuantity);
         }

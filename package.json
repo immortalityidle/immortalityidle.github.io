@@ -6,7 +6,7 @@
     "start": "ng serve",
     "prebuild": "npm --no-git-tag-version version patch",
     "build": "ng build",
-    "build-experimental2": "ng build --output-path='build/experimental2' --base-href='/experimental2/browser/'",
+    "build-experimental2": "ng build --base-href='/experimental2/browser/'",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint --fix"

@@ -48,7 +48,7 @@
               <div>Harvest Quantity: {{field.yield()}}</div>
               <div>Days Until Next Harvest: {{field.daysToHarvest()}}</div>
               <div>Progress to next harvest: {{field.progressToHarvest() | percent}}</div>
-              <div>Upkeep Cost: {{field.upkeepCost() | bigNumber}}</div>
+              <div>Upkeep Cost: {{field.upkeepCost() | displayPrice}}</div>
             </div>
             <div class="yieldText">
               <span>Average harvest of {{field.averageYield() | bigNumber}} per day.</span>

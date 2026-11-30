@@ -1637,7 +1637,7 @@ export class InventoryService {
       }
     } else {
       // no food found, buy scraps automatically
-      if (!this.hellService?.inHell() && this.characterService.money > 0 && this.autoBuyFood) {
+      if (!this.hellService?.inHell() && this.characterService.checkMoney(1) && this.autoBuyFood) {
         this.characterService.updateMoney(-1);
         this.characterService.status.nutrition.value++;
       }
@@ -1681,7 +1681,7 @@ export class InventoryService {
       // no food found, buy scraps automatically
       if (
         !this.hellService?.inHell() &&
-        this.characterService.money > 0 &&
+        this.characterService.checkMoney(1) &&
         this.characterService.status.nutrition.value <= this.characterService.status.nutrition.max * 0.2
       ) {
         this.characterService.updateMoney(-1);

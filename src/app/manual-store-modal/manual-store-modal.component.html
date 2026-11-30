@@ -12,7 +12,7 @@
             <div><mat-icon>menu_book</mat-icon></div>
             <div>{{item.name | titlecase}}</div>
             @if (item.owned && !(item.owned())) {
-              <div>$ {{item.value | bigNumber}}</div>
+              <div>$ {{item.value | displayPrice}}</div>
             }
             @if (item.owned && (item.owned())) {
               <div>OWNED</div>

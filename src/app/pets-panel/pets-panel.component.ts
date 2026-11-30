@@ -5,7 +5,7 @@ import { FollowersService, Follower } from '../game-state/followers.service';
 import { NgClass, TitleCasePipe } from '@angular/common';
 import { MatIcon } from '@angular/material/icon';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
-import { CamelToTitlePipe, BigNumberPipe } from '../pipes';
+import { CamelToTitlePipe, BigNumberPipe, DisplayPricePipe } from '../pipes';
 import { AppService } from '../app.service';
 
 @Component({
@@ -18,6 +18,7 @@ import { AppService } from '../app.service';
     forwardRef(() => TitleCasePipe),
     forwardRef(() => CamelToTitlePipe),
     forwardRef(() => BigNumberPipe),
+    forwardRef(() => DisplayPricePipe),
     forwardRef(() => TooltipDirective),
   ],
 })

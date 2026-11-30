@@ -716,6 +716,7 @@ export class CharacterService {
   shapeshiftingUnlocked = false;
   availableForms = [FORM_HUMAN];
   currentForm = FORM_HUMAN;
+  displayPriceDivider = signal<number>(1);
 
   constructor(
     private injector: Injector,
@@ -769,6 +770,7 @@ export class CharacterService {
       }
 
       this.displayMoney.set(this.money);
+      this.displayPriceDivider.set(this.getPriceDivider());
       this.displayAge.set(this.age / 365);
       this.displayAgeYears.set(Math.floor(this.age / 365));
       this.displayAgeDays.set(this.age % 365);
@@ -1509,11 +1511,7 @@ export class CharacterService {
         const multiplier = 1 + Math.pow(this.fengshuiScore, 1.5) / 100;
         amount *= multiplier;
       } else {
-        let divider = 10 - 9 * Math.exp(-0.1 * Math.log10(this.attributes.haggling.value));
-        if (divider < 1) {
-          divider = 1;
-        }
-        amount /= divider;
+        amount /= this.getPriceDivider();
       }
       this.money += amount;
       if (this.showUpdateAnimations && !this.appService.isMobile()) {
@@ -1541,6 +1539,18 @@ export class CharacterService {
       this.money = 0;
     }
     return amount;
+  }
+
+  getPriceDivider() {
+    let divider = 10 - 9 * Math.exp(-0.1 * Math.log10(this.attributes.haggling.value));
+    if (divider < 1) {
+      divider = 1;
+    }
+    return divider;
+  }
+
+  checkMoney(price: number) {
+    return price / this.getPriceDivider() <= this.money;
   }
 
   updateHellMoney(amount: number, justSetIt = false) {

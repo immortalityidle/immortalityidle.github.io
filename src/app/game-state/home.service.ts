@@ -70,6 +70,9 @@ export interface DisplayHome {
   downgradable: WritableSignal<boolean>;
   upgradable: WritableSignal<boolean>;
   upgradeTooltip: WritableSignal<string>;
+  nextHomeCost: WritableSignal<number>;
+  nextHomeCostPerDay: WritableSignal<number>;
+  nextHomeLandRequired: WritableSignal<number>;
   buildTimeYears: WritableSignal<string>;
   hasFurniture: WritableSignal<boolean>;
   costPerDay: WritableSignal<number>;
@@ -1233,6 +1236,9 @@ export class HomeService {
     description: signal(''),
     upgradable: signal(false),
     upgradeTooltip: signal(''),
+    nextHomeCost: signal(0),
+    nextHomeCostPerDay: signal(0),
+    nextHomeLandRequired: signal(0),
     buildTimeYears: signal(''),
     downgradable: signal(false),
     costPerDay: signal(0),
@@ -1314,23 +1320,21 @@ export class HomeService {
 
       const upgradeable = this.homeValue < this.homesList.length - 1 && !this.homesList[this.homeValue + 1].locked;
       let nextHome = null;
-      let upgradeTooltip = '';
       if (upgradeable) {
         nextHome = this.homesList[this.homeValue + 1];
         this.nextHomeCost = nextHome.cost - this.nextHomeCostReduction;
         if (this.nextHomeCost < 0) {
           this.nextHomeCost = 0;
         }
-        upgradeTooltip =
-          nextHome.upgradeToTooltip +
-          '<br>' +
-          'A better home will require ' +
-          this.bigNumberPipe.transform(this.nextHomeCost) +
-          ' taels, ' +
-          this.bigNumberPipe.transform(nextHome.landRequired) +
-          ' land, and cost you ' +
-          this.bigNumberPipe.transform(nextHome.costPerDay) +
-          ' tael(s) per day in upkeep.';
+        this.displayHome.upgradeTooltip.set(nextHome.upgradeToTooltip);
+        this.displayHome.nextHomeCost.set(this.nextHomeCost);
+        this.displayHome.nextHomeCostPerDay.set(nextHome.costPerDay);
+        this.displayHome.nextHomeLandRequired.set(nextHome.landRequired);
+      } else {
+        this.displayHome.upgradeTooltip.set('');
+        this.displayHome.nextHomeCost.set(0);
+        this.displayHome.nextHomeCostPerDay.set(0);
+        this.displayHome.nextHomeLandRequired.set(0);
       }
       let buildTimeYears = '';
       if (this.upgrading() && this.followerService && nextHome) {
@@ -1350,7 +1354,6 @@ export class HomeService {
       this.displayHome.name.set(this.home.name);
       this.displayHome.description.set(this.home.description);
       this.displayHome.upgradable.set(upgradeable);
-      this.displayHome.upgradeTooltip.set(upgradeTooltip);
       this.displayHome.buildTimeYears.set(buildTimeYears);
       this.displayHome.downgradable.set(this.homeValue !== 0);
       this.displayHome.costPerDay.set(this.home.costPerDay);
@@ -1427,7 +1430,7 @@ export class HomeService {
         totalCost += workstation.maintenanceCost;
       }
       totalCost += this.home.costPerDay;
-      if (totalCost > this.characterService.money) {
+      if (!this.characterService.checkMoney(totalCost)) {
         this.logService.injury(
           LogTopic.EVENT,
           "You can't afford the upkeep on your home. Some thugs rough you up over the debt. You'd better start doing activities that make more money, fast, or you'll work yourself to death."
@@ -1579,7 +1582,7 @@ export class HomeService {
       return;
     }
     const nextHome = this.homesList[this.homeValue + 1];
-    if (this.characterService.money >= this.nextHomeCost && this.land >= nextHome.landRequired) {
+    if (this.characterService.checkMoney(this.nextHomeCost) && this.land >= nextHome.landRequired) {
       this.characterService.updateMoney(0 - this.nextHomeCost);
       this.land -= nextHome.landRequired;
       this.nextHomeCostReduction = 0;
@@ -1707,7 +1710,7 @@ export class HomeService {
     }
     const increase = 10 * ((count * (count - 1)) / 2); //mathmatically increase by linear sum n (n + 1) / 2
     const price = this.landPrice * count + increase;
-    if (this.characterService.money >= price) {
+    if (this.characterService.checkMoney(price)) {
       this.characterService.updateMoney(0 - price);
       this.land += count;
       this.landPrice += 10 * count;
@@ -2834,7 +2837,7 @@ export class HomeService {
         const item = this.itemRepoService.getItemById(this.merchantAutobuyItem);
         if (item) {
           const price = item.value * 10;
-          if (this.characterService.money > price) {
+          if (this.characterService.checkMoney(price)) {
             this.inventoryService.addItem(item, 1);
             this.characterService.updateMoney(0 - price);
           }

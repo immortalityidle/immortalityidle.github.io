@@ -90,7 +90,7 @@ export class StoreService {
 
   buyManual() {
     if (this.selectedItem) {
-      if (this.selectedItem.value < this.characterService.money) {
+      if (this.characterService.checkMoney(this.selectedItem.value)) {
         this.characterService.updateMoney(0 - this.selectedItem.value);
         if (this.selectedItem.type === 'manual' && this.selectedItem.use) {
           // use manuals immediately
@@ -112,11 +112,11 @@ export class StoreService {
   }
 
   buyFurniture(item: Item) {
-    let price = item?.value;
+    let price = item.value;
     if (this.homeService.ownedFurniture.includes(item.id)) {
       price = 0;
-    } else if (this.characterService.money >= price) {
-      this.characterService.updateMoney(0 - item.value);
+    } else if (this.characterService.checkMoney(price)) {
+      this.characterService.updateMoney(0 - price);
       this.homeService.ownedFurniture.push(item.id);
     } else {
       // not enough money, bail out

@@ -3,7 +3,7 @@ import { FarmService } from '../game-state/farm.service';
 import { MatIcon } from '@angular/material/icon';
 import { NgOptimizedImage, PercentPipe, TitleCasePipe } from '@angular/common';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
-import { BigNumberPipe } from '../pipes';
+import { BigNumberPipe, DisplayPricePipe } from '../pipes';
 import { HomeService } from '../game-state/home.service';
 import { HellService } from '../game-state/hell.service';
 import { FarmOptionsModalComponent } from '../farm-options-modal/farm-options-modal.component';
@@ -19,6 +19,7 @@ import { AppService } from '../app.service';
     forwardRef(() => PercentPipe),
     forwardRef(() => TitleCasePipe),
     forwardRef(() => BigNumberPipe),
+    forwardRef(() => DisplayPricePipe),
     forwardRef(() => TooltipDirective),
     forwardRef(() => NgOptimizedImage),
   ],

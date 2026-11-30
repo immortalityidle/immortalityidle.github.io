@@ -9,7 +9,7 @@
             <div class="itemSlot" (click)="slotClicked(workstation)" tabindex="0"
               tooltip="{{workstation.description}}">
               <div>{{workstation.id | titlecase}}</div>
-              <div>$ {{workstation.setupCost | bigNumber}}</div>
+              <div>$ {{workstation.setupCost | displayPrice}}</div>
             </div>
           </div>
         }
