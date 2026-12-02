@@ -673,6 +673,9 @@ export class GameStateService {
     }
     const layout = this.layout();
     if (gameState.layoutCustomizations) {
+      while (gameState.layoutCustomizations.length < (layout?.length || 0)) {
+        gameState.layoutCustomizations.push({});
+      }
       this.layoutCustomizations.set(gameState.layoutCustomizations);
     } else if (layout) {
       const newCustomization: LayoutCustomization[] = [];
