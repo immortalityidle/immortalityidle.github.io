@@ -29,7 +29,7 @@ export class PanelOptionsModalComponent implements OnDestroy {
         this.allowedPanels[panel.name] = true;
       }
     }
-    this.inputCustomLabel = this.gameStateService.layoutCustomizations()[this.panelIndex].customName || '';
+    this.inputCustomLabel = this.gameStateService.layoutCustomizations()[this.panelIndex]?.customName || '';
     this.gameStateService.ignoreKeyboardEvents = true;
   }
 

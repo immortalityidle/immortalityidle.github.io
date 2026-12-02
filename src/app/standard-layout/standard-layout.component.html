@@ -139,7 +139,7 @@
                     <mat-icon>
                       {{gameStateService.getPanel(panelLayout.id).icon}}
                     </mat-icon>
-                    @if (gameStateService.layoutCustomizations()[$index].customName){
+                    @if (gameStateService.layoutCustomizations()[$index]?.customName){
                       <span>{{gameStateService.layoutCustomizations()[$index].customName}}</span>
                     } @else {
                       <span>{{gameStateService.getPanel(panelLayout.id).name}}</span>
