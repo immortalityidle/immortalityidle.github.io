@@ -14,6 +14,7 @@ import { CreditsModalComponent } from './credits-modal/credits-modal.component';
 import { MainLoopService } from './game-state/main-loop.service';
 import { AppService } from './app.service';
 import { LayoutOptionsModalComponent } from './layout-options-modal/layout-options-modal.component';
+import { PanelOptionsModalComponent } from './panel-options-modal/panel-options-modal.component';
 
 @Injectable({
   providedIn: 'root',
@@ -119,6 +120,16 @@ export class CommonButtonsService {
       maxWidth: this.appService.isMobile() ? '100vw' : undefined,
       maxHeight: '100vh',
       autoFocus: false,
+    });
+  }
+
+  customizePanelClicked(panelIndex: number) {
+    this.dialog.open(PanelOptionsModalComponent, {
+      width: this.appService.isMobile() ? '100vw' : undefined,
+      maxWidth: this.appService.isMobile() ? '100vw' : undefined,
+      maxHeight: '100vh',
+      autoFocus: false,
+      data: { panelIndex: panelIndex },
     });
   }
 }

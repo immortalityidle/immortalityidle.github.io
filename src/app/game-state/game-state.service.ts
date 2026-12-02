@@ -64,6 +64,7 @@ interface GameState {
   easyModeEver: boolean;
   lockPanels: boolean;
   layout: KtdGridLayout;
+  layoutCustomizations: LayoutCustomization[];
   savedLayouts: SavedLayoutEntry[];
   creditsClicked: boolean;
   supportClicked: boolean;
@@ -91,6 +92,12 @@ export interface Panel {
 export interface SavedLayoutEntry {
   name: string;
   layout: KtdGridLayout;
+  layoutCustomizations: LayoutCustomization[];
+}
+
+export interface LayoutCustomization {
+  customName?: string;
+  skipPanels?: string[];
 }
 
 @Injectable({
@@ -107,6 +114,7 @@ export class GameStateService {
   lockPanels = false;
   dragging = false;
   layout = signal<KtdGridLayout | undefined>(undefined);
+  layoutCustomizations = signal<LayoutCustomization[]>([]);
   savedLayouts: SavedLayoutEntry[] = [];
   allPanelsUsed = false;
   creditsClicked = false;
@@ -125,6 +133,7 @@ export class GameStateService {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   overlayRefs: any[] = [];
   tooltipTimeoutId = 0;
+  ignoreKeyboardEvents = false;
 
   panels: Panel[] = [
     {
@@ -321,6 +330,7 @@ export class GameStateService {
       this.checkAvatarProgress();
     });
     this.layout.set([]);
+    this.layoutCustomizations.set([]);
     this.resetPanels();
   }
 
@@ -355,6 +365,7 @@ export class GameStateService {
         h: 25,
       },
     ]);
+    this.layoutCustomizations.set([{}, {}, {}, {}]);
     this.updateAllPanelsUsed();
   }
 
@@ -370,7 +381,7 @@ export class GameStateService {
         }
       }
 
-      const panelId = this.getNextUnusedPanelId(panelIndex, backwardSearch);
+      const panelId = this.getNextUnusedPanelId(panelIndex, backwardSearch, index);
       if (panelId === '') {
         // no unused panels, bail out
         return;
@@ -391,6 +402,9 @@ export class GameStateService {
     const newLayout = JSON.parse(JSON.stringify(this.layout()));
     newLayout.splice(index, 1);
     this.layout.set(newLayout);
+    const newCustomizations = JSON.parse(JSON.stringify(this.layoutCustomizations()));
+    newCustomizations.splice(index, 1);
+    this.layoutCustomizations.set(newCustomizations);
     this.updateAllPanelsUsed();
   }
 
@@ -412,9 +426,10 @@ export class GameStateService {
       }
     }
     const newLayout = JSON.parse(JSON.stringify(currentLayout));
+    const newCustomization = JSON.parse(JSON.stringify(this.layoutCustomizations()));
     let panelId = newPanelId;
     if (newPanelId === '') {
-      panelId = this.getNextUnusedPanelId(0);
+      panelId = this.getNextUnusedPanelId(0, false, index);
     }
 
     if (panelId === '') {
@@ -430,10 +445,13 @@ export class GameStateService {
     };
     if (index === -1) {
       newLayout.push(newElement);
+      newCustomization.push({});
     } else {
       newLayout.splice(index, 0, newElement);
+      newCustomization.splice(index, 0, {});
     }
     this.layout.set(newLayout);
+    this.layoutCustomizations.set(newCustomization);
     this.updateAllPanelsUsed();
     this.newPanelAvailable.set(false);
   }
@@ -451,7 +469,9 @@ export class GameStateService {
     }
 
     const newLayout = JSON.parse(JSON.stringify(this.layout()));
+    const newCustomization = JSON.parse(JSON.stringify(this.layoutCustomizations()));
     const [entry] = newLayout.splice(index, 1);
+    const [customizationEntry] = newCustomization.splice(index, 1);
     let newIndex = index;
     if (upwards) {
       newIndex--;
@@ -459,18 +479,25 @@ export class GameStateService {
       newIndex++;
     }
     newLayout.splice(newIndex, 0, entry);
+    newCustomization.splice(newIndex, 0, customizationEntry);
     this.layout.set(newLayout);
+    this.layoutCustomizations.set(newCustomization);
     this.updateAllPanelsUsed();
   }
 
-  getNextUnusedPanelId(startIndex: number, backwards: boolean = false) {
+  getNextUnusedPanelId(startIndex: number, backwards: boolean = false, layoutIndex: number) {
+    const customizations = this.layoutCustomizations()[layoutIndex];
     const layout = this.layout();
     if (!layout) {
       return this.panels[startIndex + 1].id;
     }
     if (backwards) {
       for (let i = startIndex - 1; i >= 0; i--) {
-        if (!this.panels[i].unlocked || this.panels[i].hidden) {
+        if (
+          !this.panels[i].unlocked ||
+          this.panels[i].hidden ||
+          customizations.skipPanels?.includes(this.panels[i].id)
+        ) {
           continue;
         }
         if (!layout.find(({ id }) => id === this.panels[i].id)) {
@@ -478,7 +505,11 @@ export class GameStateService {
         }
       }
       for (let i = this.panels.length - 1; i >= startIndex; i--) {
-        if (!this.panels[i].unlocked || this.panels[i].hidden) {
+        if (
+          !this.panels[i].unlocked ||
+          this.panels[i].hidden ||
+          customizations.skipPanels?.includes(this.panels[i].id)
+        ) {
           continue;
         }
         if (!layout.find(({ id }) => id === this.panels[i].id)) {
@@ -487,7 +518,11 @@ export class GameStateService {
       }
     } else {
       for (let i = startIndex + 1; i < this.panels.length; i++) {
-        if (!this.panels[i].unlocked || this.panels[i].hidden) {
+        if (
+          !this.panels[i].unlocked ||
+          this.panels[i].hidden ||
+          customizations.skipPanels?.includes(this.panels[i].id)
+        ) {
           continue;
         }
         if (!layout.find(({ id }) => id === this.panels[i].id)) {
@@ -495,7 +530,11 @@ export class GameStateService {
         }
       }
       for (let i = 0; i <= startIndex; i++) {
-        if (!this.panels[i].unlocked || this.panels[i].hidden) {
+        if (
+          !this.panels[i].unlocked ||
+          this.panels[i].hidden ||
+          customizations.skipPanels?.includes(this.panels[i].id)
+        ) {
           continue;
         }
         if (!layout.find(({ id }) => id === this.panels[i].id)) {
@@ -578,9 +617,11 @@ export class GameStateService {
       const panel = this.panels.find(({ id }) => id === layoutData.layout[i].id);
       if (!panel || !panel.unlocked || panel.hidden) {
         layoutData.layout.splice(i, 1);
+        layoutData.layoutCustomizations.splice(i, 1);
       }
     }
     this.layout.set(layoutData.layout);
+    this.layoutCustomizations.set(layoutData.layoutCustomizations);
     this.updateAllPanelsUsed();
   }
 
@@ -630,6 +671,16 @@ export class GameStateService {
     if (gameState.layout) {
       this.layout.set(gameState.layout);
     }
+    const layout = this.layout();
+    if (gameState.layoutCustomizations) {
+      this.layoutCustomizations.set(gameState.layoutCustomizations);
+    } else if (layout) {
+      const newCustomization: LayoutCustomization[] = [];
+      for (let i = 0; i < layout.length; i++) {
+        newCustomization.push({});
+      }
+      this.layoutCustomizations.set(newCustomization);
+    }
     this.savedLayouts = gameState.savedLayouts || [];
     this.lockPanels = gameState.lockPanels ?? true;
     this.creditsClicked = gameState.creditsClicked || false;
@@ -667,6 +718,7 @@ export class GameStateService {
       easyModeEver: gameState.easyModeEver ?? false,
       lockPanels: gameState.lockPanels ?? false,
       layout: gameState.layout ?? [],
+      layoutCustomizations: gameState.layoutCustomizations ?? [],
       savedLayouts: gameState.savedLayouts || [],
       creditsClicked: gameState.creditsClicked || false,
       supportClicked: gameState.supportClicked || false,
@@ -1462,6 +1514,7 @@ export class GameStateService {
       easyModeEver: this.easyModeEver,
       lockPanels: this.lockPanels,
       layout: this.layout() ?? [],
+      layoutCustomizations: this.layoutCustomizations() ?? [],
       savedLayouts: this.savedLayouts,
       creditsClicked: this.creditsClicked,
       supportClicked: this.supportClicked,
@@ -1921,6 +1974,7 @@ export class GameStateService {
       this.savedLayouts.push({
         name: layoutName,
         layout: JSON.parse(JSON.stringify(this.layout())),
+        layoutCustomizations: JSON.parse(JSON.stringify(this.layoutCustomizations())),
       });
     }
   }
@@ -1936,6 +1990,33 @@ export class GameStateService {
     const layoutEntry = this.savedLayouts.find(entry => entry.name === layoutName);
     if (layoutEntry) {
       this.layout.set(layoutEntry.layout);
+      this.layoutCustomizations.set(layoutEntry.layoutCustomizations);
     }
+  }
+
+  changeCustomLabel(panelIndex: number, newValue: string) {
+    const layoutCustomizations = this.layoutCustomizations();
+    layoutCustomizations[panelIndex].customName = newValue;
+    this.layoutCustomizations.set(layoutCustomizations);
+  }
+
+  toggleCustomPanelAllowed(panelIndex: number, panelId: string) {
+    const layoutCustomizations = this.layoutCustomizations();
+    if (!layoutCustomizations[panelIndex].skipPanels) {
+      layoutCustomizations[panelIndex].skipPanels = [];
+    }
+    const index = layoutCustomizations[panelIndex].skipPanels.indexOf(panelId);
+    if (index === -1) {
+      layoutCustomizations[panelIndex].skipPanels.push(panelId);
+    } else {
+      layoutCustomizations[panelIndex].skipPanels.splice(index, 1);
+    }
+    this.layoutCustomizations.set(layoutCustomizations);
+  }
+
+  resetCustomizations(panelIndex: number) {
+    const layoutCustomizations = this.layoutCustomizations();
+    layoutCustomizations[panelIndex] = {};
+    this.layoutCustomizations.set(layoutCustomizations);
   }
 }

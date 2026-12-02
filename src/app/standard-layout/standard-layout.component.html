@@ -139,7 +139,11 @@
                     <mat-icon>
                       {{gameStateService.getPanel(panelLayout.id).icon}}
                     </mat-icon>
-                    <span>{{gameStateService.getPanel(panelLayout.id).name}}</span>
+                    @if (gameStateService.layoutCustomizations()[$index].customName){
+                      <span>{{gameStateService.layoutCustomizations()[$index].customName}}</span>
+                    } @else {
+                      <span>{{gameStateService.getPanel(panelLayout.id).name}}</span>
+                    }
                     <span class="floatRight">
                       <mat-icon [tooltip]="gameStateService.getPanel(panelLayout.id).panelHelp">
                         help
@@ -152,6 +156,9 @@
                           arrow_forward
                         </mat-icon>
                       }
+                      <mat-icon class="iconButton" (click)="customizePanelClick($index)">
+                        settings
+                      </mat-icon>
                       <mat-icon class="iconButton" (click)="closePanelClick($index)">
                         close
                       </mat-icon>

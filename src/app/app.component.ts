@@ -32,6 +32,9 @@ export class AppComponent implements OnInit, OnDestroy {
 
   @HostListener('document:keydown', ['$event'])
   handleKeyboardEvent(event: KeyboardEvent) {
+    if (this.gameStateService.ignoreKeyboardEvents) {
+      return;
+    }
     if (event.code === 'Space') {
       this.mainLoopService.togglePause();
       event.preventDefault();

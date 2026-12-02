@@ -914,7 +914,7 @@ export class HomeService {
       setupCost: 10000,
       maintenanceCost: 100,
       description:
-        'A simple cauldron for brewing potions and making pills when you do alchemy.<br>You will need to provide your own herbs.',
+        'A simple cauldron for brewing potions and making pills when you do alchemy.<br>You will need to provide your own herbs and other ingredients.',
       maxInputs: 2,
       inputs: [],
       consequence: (workstation: Workstation, activityType: ActivityType) => {
@@ -929,7 +929,7 @@ export class HomeService {
       setupCost: 1000000,
       maintenanceCost: 1000,
       description:
-        'A large cauldron for brewing potions and making pills when you do alchemy.<br>You will need to provide your own herbs.',
+        'A large cauldron for brewing potions and making pills when you do alchemy.<br>You will need to provide your own herbs and other ingredients.',
       maxInputs: 4,
       inputs: [],
       consequence: (workstation: Workstation, activityType: ActivityType) => {
@@ -944,7 +944,7 @@ export class HomeService {
       setupCost: 10000000,
       maintenanceCost: 10000,
       description:
-        'An enchanted cauldron for brewing potions and making pills when you do alchemy.<br>You will need to provide your own herbs.',
+        'An enchanted cauldron for brewing potions and making pills when you do alchemy.<br>You will need to provide your own herbs and other ingredients.',
       maxInputs: 6,
       inputs: [],
       consequence: (workstation: Workstation, activityType: ActivityType) => {

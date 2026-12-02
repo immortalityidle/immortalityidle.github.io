@@ -1,0 +1,42 @@
+<div class='darkMode'>
+  <mat-icon mat-button mat-dialog-close class="iconButton floatRight">close</mat-icon>
+  <h3>Panel Customization Options</h3>
+  <hr/>
+  <div class="layoutOptionsContainer">
+      <div>
+        <button class="saveButton" tooltip="Reset your current layout." (click)="gameStateService.resetCustomizations(panelIndex)">
+          Reset Customizations
+        </button>
+      </div>
+      <div>
+        <div>
+            <span class="spacedSpan">Custom Label (Leave blank to use the current display's label)</span>
+        </div>
+        <div>
+            <input min="0" value="{{inputCustomLabel}}" type="text" class="inputBox" (change)="inputCustomLabelChange($event)"/>
+            <button class="saveButton" tooltip="Set a custom label for this panel." (click)="saveCustomLabel()">
+            Save
+            </button>
+        </div>
+      </div>
+      <div>
+        <div>
+            <span>
+            Allowed Displays (unchecked displays will not be shown in this panel)
+            </span>
+        </div>
+        <div>
+            @for (entry of gameStateService.panels; track entry.id){
+                @if (entry.unlocked){
+                    <div class="optionsRow">
+                        <span>
+                            <input type="checkbox" id="panelList-{{entry.id}}" (change)="allowPanelToggle(entry.id)" [checked]="allowedPanels[entry.name]"/>
+                            <label for="panelList-{{entry.id}}">{{entry.name}}</label>
+                        </span>
+                    </div>
+                }
+            }
+        </div>
+      </div>
+  </div>
+</div>
