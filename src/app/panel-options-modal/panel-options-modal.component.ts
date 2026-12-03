@@ -2,7 +2,7 @@ import { Component, forwardRef, Inject, inject, OnDestroy } from '@angular/core'
 import { GameStateService } from '../game-state/game-state.service';
 import { MatIcon } from '@angular/material/icon';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
-import { MAT_DIALOG_DATA, MatDialogClose } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogClose, MatDialogRef } from '@angular/material/dialog';
 
 @Component({
   selector: 'app-panel-options-modal',
@@ -15,6 +15,7 @@ export class PanelOptionsModalComponent implements OnDestroy {
   inputCustomLabel = '';
   panelIndex = 0;
   allowedPanels: { [key: string]: boolean } = {};
+  private dialogRef = inject(MatDialogRef<PanelOptionsModalComponent>);
 
   constructor(
     @Inject(MAT_DIALOG_DATA)
@@ -48,5 +49,10 @@ export class PanelOptionsModalComponent implements OnDestroy {
 
   allowPanelToggle(panelId: string) {
     this.gameStateService.toggleCustomPanelAllowed(this.panelIndex, panelId);
+  }
+
+  resetCustomizations(panelIndex: number) {
+    this.gameStateService.resetCustomizations(panelIndex);
+    this.dialogRef.close();
   }
 }

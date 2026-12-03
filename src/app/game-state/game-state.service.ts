@@ -496,7 +496,7 @@ export class GameStateService {
         if (
           !this.panels[i].unlocked ||
           this.panels[i].hidden ||
-          customizations.skipPanels?.includes(this.panels[i].id)
+          customizations?.skipPanels?.includes(this.panels[i].id)
         ) {
           continue;
         }
@@ -508,7 +508,7 @@ export class GameStateService {
         if (
           !this.panels[i].unlocked ||
           this.panels[i].hidden ||
-          customizations.skipPanels?.includes(this.panels[i].id)
+          customizations?.skipPanels?.includes(this.panels[i].id)
         ) {
           continue;
         }
@@ -521,7 +521,7 @@ export class GameStateService {
         if (
           !this.panels[i].unlocked ||
           this.panels[i].hidden ||
-          customizations.skipPanels?.includes(this.panels[i].id)
+          customizations?.skipPanels?.includes(this.panels[i].id)
         ) {
           continue;
         }
@@ -533,7 +533,7 @@ export class GameStateService {
         if (
           !this.panels[i].unlocked ||
           this.panels[i].hidden ||
-          customizations.skipPanels?.includes(this.panels[i].id)
+          customizations?.skipPanels?.includes(this.panels[i].id)
         ) {
           continue;
         }

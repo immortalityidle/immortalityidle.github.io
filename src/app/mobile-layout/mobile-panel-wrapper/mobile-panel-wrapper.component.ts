@@ -24,6 +24,7 @@ import { SchedulePanelComponent } from 'src/app/schedule-panel/schedule-panel.co
 import { TechniquePanelComponent } from 'src/app/technique-panel/technique-panel.component';
 import { TimePanelComponent } from 'src/app/time-panel/time-panel.component';
 import { TooltipDirective } from 'src/app/tooltip/tooltip.directive';
+import { CommonButtonsService } from 'src/app/common-buttons.service';
 
 @Component({
   selector: 'app-mobile-panel-wrapper',
@@ -58,11 +59,19 @@ import { TooltipDirective } from 'src/app/tooltip/tooltip.directive';
 })
 export class MobilePanelWrapperComponent implements OnInit {
   protected readonly gameStateService = inject(GameStateService);
+  protected commonButtonsService = inject(CommonButtonsService);
   readonly panelId = input.required<string>();
   panel: Panel | undefined = undefined;
+  panelIndex = -1;
 
   ngOnInit(): void {
     this.panel = this.gameStateService.getPanel(this.panelId());
+    const panelIndex = this.gameStateService.layout()?.findIndex(entry => entry.id === this.panelId());
+    if (panelIndex === undefined || panelIndex === -1) {
+      this.panelIndex = 0;
+    } else {
+      this.panelIndex = panelIndex;
+    }
   }
 
   previousPanelClick() {

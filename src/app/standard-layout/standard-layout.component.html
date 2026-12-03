@@ -156,8 +156,8 @@
                           arrow_forward
                         </mat-icon>
                       }
-                      <mat-icon class="iconButton" (click)="customizePanelClick($index)">
-                        settings
+                      <mat-icon tooltip="Customize Panel" class="iconButton" (click)="commonButtonsService.customizePanelClicked($index)">
+                        mobile_layout
                       </mat-icon>
                       <mat-icon class="iconButton" (click)="closePanelClick($index)">
                         close

@@ -7,10 +7,18 @@
             <mat-icon [tooltip]="panel.panelHelp">
                 help
             </mat-icon>
-            <span class = "sideHeaderTitle">{{panel.name}}</span>
+            @if (gameStateService.layoutCustomizations()[panelIndex]?.customName){
+                <span class = "sideHeaderTitle">{{gameStateService.layoutCustomizations()[panelIndex].customName}}</span>
+            } @else {
+                <span class = "sideHeaderTitle">{{panel.name}}</span>
+            }
             <mat-icon class="sidebarIconButton" (click)="closePanelClick()" tooltip="Hide this panel">
                 close
             </mat-icon>
+            <mat-icon tooltip="Customize Panel" class="sidebarIconButton" (click)="commonButtonsService.customizePanelClicked(panelIndex)">
+                mobile_layout
+            </mat-icon>
+
             @if (!gameStateService.lockPanels){
                 <mat-icon class="sidebarIconButton" (click)="upPanelClick()" tooltip="Move this panel up">
                     arrow_upward

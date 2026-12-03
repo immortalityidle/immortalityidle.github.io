@@ -100,10 +100,6 @@ export class StandardLayoutComponent {
     this.gameStateService.changeLayoutPanel(index, true);
   }
 
-  protected customizePanelClick(index: number) {
-    this.commonButtonsService.customizePanelClicked(index);
-  }
-
   protected closePanelClick(index: number) {
     this.gameStateService.removeLayoutPanel(index);
   }

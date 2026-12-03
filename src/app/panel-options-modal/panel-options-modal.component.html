@@ -4,7 +4,7 @@
   <hr/>
   <div class="layoutOptionsContainer">
       <div>
-        <button class="saveButton" tooltip="Reset your current layout." (click)="gameStateService.resetCustomizations(panelIndex)">
+        <button class="saveButton" tooltip="Reset all customizations for this panel." (click)="resetCustomizations(panelIndex)">
           Reset Customizations
         </button>
       </div>
@@ -27,7 +27,7 @@
         </div>
         <div>
             @for (entry of gameStateService.panels; track entry.id){
-                @if (entry.unlocked){
+                @if (entry.unlocked && !entry.hidden){
                     <div class="optionsRow">
                         <span>
                             <input type="checkbox" id="panelList-{{entry.id}}" (change)="allowPanelToggle(entry.id)" [checked]="allowedPanels[entry.name]"/>
