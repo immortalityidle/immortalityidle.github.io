@@ -1091,7 +1091,7 @@ export class CharacterService {
       LogTopic.STORY,
       'You will be reborn into your own family line and reap greater benefits from your previous lives.'
     );
-    this.bloodlineCost *= 100;
+    this.bloodlineCost *= 120;
     this.bloodlineRank++;
     this.resetAptitudes();
   }
@@ -1786,7 +1786,7 @@ export class CharacterService {
       10 * Math.pow(2, Math.log10(this.reinforceMeridiansCost / this.reinforceMeridiansOriginalCost));
     this.attributeSoftCap = properties.attributeSoftCap;
     this.bloodlineRank = properties.bloodlineRank;
-    this.bloodlineCost = 1000 * Math.pow(100, this.bloodlineRank); // This is derived to avoid save issues.
+    this.bloodlineCost = 1000 * Math.pow(120, this.bloodlineRank); // This is derived to avoid save issues.
     this.qiUnlocked = properties.qiUnlocked;
     this.qiCompressionLevel = properties.qiCompressionLevel;
     this.totalLives = properties.totalLives;
