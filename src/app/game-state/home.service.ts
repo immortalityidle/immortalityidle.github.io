@@ -39,6 +39,7 @@ import {
 import { ImpossibleTaskService, ImpossibleTaskType } from './impossibleTask.service';
 import { BigNumberPipe } from '../pipes';
 import { GOD_HEPHAESTUS, PantheonService } from './pantheon.service';
+import { FarmService } from './farm.service';
 
 export interface Home {
   name: string;
@@ -185,6 +186,7 @@ export const MERCHANT_MODE_SELL = 'Sell only';
 })
 export class HomeService {
   hellService?: HellService;
+  farmService?: FarmService;
   activityService?: ActivityService;
   followerService?: FollowersService;
   impossibleTaskService?: ImpossibleTaskService;
@@ -1270,6 +1272,7 @@ export class HomeService {
   ) {
     this.bigNumberPipe = this.injector.get(BigNumberPipe);
     setTimeout(() => (this.hellService = this.injector.get(HellService)));
+    setTimeout(() => (this.farmService = this.injector.get(FarmService)));
     setTimeout(() => (this.activityService = this.injector.get(ActivityService)));
     setTimeout(() => (this.followerService = this.injector.get(FollowersService)));
     setTimeout(() => (this.impossibleTaskService = this.injector.get(ImpossibleTaskService)));
@@ -1652,17 +1655,21 @@ export class HomeService {
       this.ownedFurniture = [];
     }
     if (this.characterService.bloodlineRank < 7) {
-      if (this.upgrading()) {
-        // refund the land used in the upgrade so land prices come out right
-        this.land += this.homesList[this.homeValue + 1].landRequired;
-      }
       this.upgrading.set(false);
       this.houseBuildingProgress = 1;
     }
     this.nextHomeCostReduction = 0;
     if (this.keepHome) {
-      // reduce land price to account for lost land, but not land that you are keeping as farms
-      this.landPrice -= 10 * (this.land - 1);
+      let totalLandUsed = 0;
+      for (let i = 0; i <= this.homeValue; i++) {
+        totalLandUsed += this.homesList[i].landRequired;
+      }
+      totalLandUsed += this.farmService?.getTotalFarmLand() || 0;
+      totalLandUsed += this.followerService?.getTotalSectLand() || 0;
+      if (this.upgrading()) {
+        totalLandUsed += this.homesList[this.homeValue + 1].landRequired;
+      }
+      this.landPrice = 100 + totalLandUsed * 10;
     } else {
       this.landPrice = 100;
     }
@@ -1701,7 +1708,6 @@ export class HomeService {
   }
 
   /**
-   * Set count to -1 for half max
    * @returns count of actual purchase
    */
   buyLand(count: number): number {

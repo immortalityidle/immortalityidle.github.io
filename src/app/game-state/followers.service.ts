@@ -2426,4 +2426,15 @@ export class FollowersService {
     }
     return true;
   }
+
+  getTotalSectLand(): number {
+    if (!this.followersUnlocked || !this.hqUnlocked) {
+      return 0;
+    }
+    let total = 0;
+    for (let i = 0; i <= this.hq; i++) {
+      total += this.hqs[i].upgradeLandCost;
+    }
+    return total;
+  }
 }

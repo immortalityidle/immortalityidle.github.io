@@ -506,4 +506,12 @@ export class FarmService {
     }
     field.upkeepCost = upkeep;
   }
+
+  getTotalFarmLand(): number {
+    let totalLand = 0;
+    for (const field of this.fields) {
+      totalLand += field.plots;
+    }
+    return totalLand;
+  }
 }
