@@ -53,12 +53,18 @@ export class HealthService {
     if (yang >= yin) {
       this.yangColor = '#ffffff';
       const val = 255 - Math.round((yin / yang) * 255);
-      const valstr = val.toString(16);
+      let valstr = val.toString(16);
+      if (valstr.length === 1) {
+        valstr = '0' + valstr;
+      }
       this.yinColor = '#' + valstr + valstr + valstr;
     } else {
       this.yinColor = '#000000';
       const val = Math.round((yang / yin) * 255);
-      const valstr = val.toString(16);
+      let valstr = val.toString(16);
+      if (valstr.length === 1) {
+        valstr = '0' + valstr;
+      }
       this.yangColor = '#' + valstr + valstr + valstr;
     }
     const balanceValues = [

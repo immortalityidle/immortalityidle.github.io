@@ -5,7 +5,15 @@
   <mat-tab-group>
     @if (inventoryService.autoSellOldHerbs || inventoryService.autoSellOldWood || inventoryService.autoSellOldOre || inventoryService.autoSellOldHides || inventoryService.autoSellOldGemsUnlocked ||
       inventoryService.autoSellUnlocked() || inventoryService.autoUseUnlocked() || inventoryService.autoEatUnlocked() || inventoryService.autoBalanceUnlocked()) {
-      <mat-tab label="Sales">
+      <mat-tab label="Inventory Automation">
+        @if (inventoryService.autoPillUnlocked){
+          <div class="optionField">
+            <span>
+              <input type="checkbox" id="autoPill" [checked]="inventoryService.autoPillEnabled" (change)="autoPillChange($event)">
+              <label for="autoPill" >Automatically consume all pills</label>
+            </span>
+          </div>
+        }
         @if (inventoryService.autoSellOldHerbs) {
           <div  class="optionField">
             <span>

@@ -148,4 +148,9 @@ export class InventoryOptionsModalComponent {
     if (!(event.target instanceof HTMLInputElement)) return;
     this.inventoryService.autoBuyFood = event.target.checked;
   }
+
+  autoPillChange(event: Event): void {
+    if (!(event.target instanceof HTMLInputElement)) return;
+    this.inventoryService.autoPillEnabled = event.target.checked;
+  }
 }
