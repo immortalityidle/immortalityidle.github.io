@@ -1484,7 +1484,12 @@ export class InventoryService {
       newItemStacks.push(this.itemStacks[i]);
     }
     this.itemStacks = newItemStacks;
+    for (const stashedItem of this.stashedItemStacks) {
+      //re-equip any stashed gear in any empty slots
+      this.equip(stashedItem, true);
+    }
     this.stashedItemStacks = [];
+
     if (!this.characterService.keepPouchItems) {
       for (let i = 0; i < this.characterService.itemPouches.length; i++) {
         this.characterService.itemPouches[i] = this.getEmptyItemStack();
@@ -2412,7 +2417,7 @@ export class InventoryService {
     }
   }
 
-  equip(itemStack: ItemStack): void {
+  equip(itemStack: ItemStack, onlyIfEmpty = false): void {
     // return the item already in the slot to the inventory, if any
     const item = itemStack.item;
 
@@ -2451,11 +2456,23 @@ export class InventoryService {
 
     const itemToEquip = this.characterService.equipment[item.slot];
     if (itemToEquip) {
+      // already have something equipped in that slot
+      if (onlyIfEmpty) {
+        // don't replace the item, bail out
+        return;
+      }
+      // put the replaced item back in the inventory
       this.addItem(itemToEquip, 1, 0, true, true);
     }
     this.characterService.equipment[item.slot] = item;
-    const index = this.itemStacks.indexOf(itemStack);
-    this.setItemEmptyStack(index);
+    let index = this.itemStacks.indexOf(itemStack);
+    if (index !== -1) {
+      this.setItemEmptyStack(index);
+    }
+    index = this.stashedItemStacks.indexOf(itemStack);
+    if (index !== -1) {
+      this.stashedItemStacks.splice(index, 1);
+    }
   }
 
   equipBest(slot: EquipmentPosition) {

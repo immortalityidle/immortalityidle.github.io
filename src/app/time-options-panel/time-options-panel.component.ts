@@ -1,4 +1,4 @@
-import { Component, forwardRef } from '@angular/core';
+import { Component, forwardRef, OnDestroy } from '@angular/core';
 import { ActivityService } from '../game-state/activity.service';
 import { HomeService } from '../game-state/home.service';
 import { MatSelectModule } from '@angular/material/select';
@@ -10,6 +10,7 @@ import { TooltipDirective } from '../tooltip/tooltip.directive';
 import { MatIcon } from '@angular/material/icon';
 import { BattleService } from '../game-state/battle.service';
 import { MatDialogClose } from '@angular/material/dialog';
+import { GameStateService } from '../game-state/game-state.service';
 
 @Component({
   selector: 'app-time-options-panel',
@@ -25,7 +26,7 @@ import { MatDialogClose } from '@angular/material/dialog';
     MatDialogClose,
   ],
 })
-export class TimeOptionsPanelComponent {
+export class TimeOptionsPanelComponent implements OnDestroy {
   inputSave = 'Saved Schedule #1';
   attributeKeys: string[];
   statusMaxes: string[];
@@ -34,10 +35,16 @@ export class TimeOptionsPanelComponent {
     public activityService: ActivityService,
     public homeService: HomeService,
     public characterService: CharacterService,
-    public battleService: BattleService
+    public battleService: BattleService,
+    private gameStateService: GameStateService
   ) {
     this.attributeKeys = Object.keys(this.characterService.attributes);
     this.statusMaxes = Object.keys(this.characterService.status);
+    this.gameStateService.ignoreKeyboardEvents = true;
+  }
+
+  ngOnDestroy(): void {
+    this.gameStateService.ignoreKeyboardEvents = false;
   }
 
   pauseOnBattle(event: Event) {

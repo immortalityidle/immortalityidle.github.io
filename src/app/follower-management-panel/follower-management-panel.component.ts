@@ -1,4 +1,4 @@
-import { Component, forwardRef, Inject } from '@angular/core';
+import { Component, forwardRef, Inject, OnDestroy } from '@angular/core';
 import { FollowersService, Follower, SavedAssignments, AssignmentTrigger } from '../game-state/followers.service';
 import { MAT_DIALOG_DATA, MatDialogClose } from '@angular/material/dialog';
 import { FormsModule } from '@angular/forms';
@@ -9,6 +9,7 @@ import { MatTab, MatTabGroup } from '@angular/material/tabs';
 import { MatIcon } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 import { CharacterService } from '../game-state/character.service';
+import { GameStateService } from '../game-state/game-state.service';
 
 @Component({
   selector: 'app-follower-management-panel',
@@ -26,7 +27,7 @@ import { CharacterService } from '../game-state/character.service';
     MatDialogClose,
   ],
 })
-export class FollowerManagementPanelComponent {
+export class FollowerManagementPanelComponent implements OnDestroy {
   private changeAll = 0;
   protected pets = false;
   protected followerType: 'Follower' | 'Pet' = 'Follower';
@@ -42,7 +43,8 @@ export class FollowerManagementPanelComponent {
   constructor(
     @Inject(MAT_DIALOG_DATA) data: { pets: boolean },
     protected followerService: FollowersService,
-    private characterService: CharacterService
+    private characterService: CharacterService,
+    private gameStateService: GameStateService
   ) {
     this.attributeKeys = Object.keys(this.characterService.attributes);
     this.statusMaxes = Object.keys(this.characterService.status);
@@ -61,6 +63,11 @@ export class FollowerManagementPanelComponent {
       this.savedAssignments = followerService.savedPetAssignments;
       this.triggers = followerService.petTriggers;
     }
+    this.gameStateService.ignoreKeyboardEvents = true;
+  }
+
+  ngOnDestroy(): void {
+    this.gameStateService.ignoreKeyboardEvents = false;
   }
 
   protected getTotalAssingments() {
