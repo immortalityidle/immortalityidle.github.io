@@ -5400,7 +5400,7 @@ export class ActivityService {
     realm: Realm.Hell,
     activityType: ActivityType.ExamineContracts,
     description: [
-      "As if the saw-weilding demons weren't bad enough, this place is a haven for fiendish bureaucrats. Huge piles of paper containing the contracts, covenants, bylaws, stipulations, regulations, and heretofor unspecified legal nonsense for this hell. Maybe if you go through them carefully, you can find a loophole to get yourself an audience with the boss.",
+      "As if the saw-wielding demons weren't bad enough, this place is a haven for fiendish bureaucrats. Huge piles of paper containing the contracts, covenants, bylaws, stipulations, regulations, and heretofor unspecified legal nonsense for this hell. Maybe if you go through them carefully, you can find a loophole to get yourself an audience with the boss.",
     ],
     yinYangEffect: [YinYangEffect.None],
     consequenceDescription: ['Requires lots of stamina because hellish legalese is so incredibly boring.'],
