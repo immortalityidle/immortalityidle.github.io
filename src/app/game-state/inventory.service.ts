@@ -1997,10 +1997,15 @@ export class InventoryService {
       }
 
       if (this.autoSellOldGemsEnabled && item.type === LOOT_TYPE_GEM && !this.hellService?.inHell()) {
-        //clear out any old gems of lesser value
+        //clear out any old gems of the same type of lesser value
         for (let i = this.heirloomSlots(); i < this.itemStacks.length; i++) {
           const itemStack = this.itemStacks[i];
-          if (itemStack.item && itemStack.item.type === LOOT_TYPE_GEM && itemStack.item.value < item.value) {
+          if (
+            itemStack.item &&
+            itemStack.item.type === LOOT_TYPE_GEM &&
+            itemStack.item.subtype === item.subtype &&
+            itemStack.item.value < item.value
+          ) {
             this.characterService.updateMoney(itemStack.item.value * itemStack.quantity);
             this.setItemEmptyStack(i);
           }

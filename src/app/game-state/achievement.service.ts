@@ -1522,7 +1522,7 @@ export class AchievementService {
         'Your family has acquired a storage ring that can preserve one stack of items for your next reincarnation.',
       hint: 'Strong family bonds have advantages.',
       check: () => {
-        return this.characterService.bloodlineRank >= 3;
+        return this.characterService.bloodlineRank >= 2;
       },
       effect: () => {
         if (this.inventoryService.heirloomSlots() < 1) {
@@ -1537,11 +1537,41 @@ export class AchievementService {
         'Your storage ring has improved to be able to preserve three stacks of items for your next reincarnation.',
       hint: 'Strong family bonds have advantages.',
       check: () => {
-        return this.characterService.bloodlineRank >= 5;
+        return this.characterService.bloodlineRank >= 3;
       },
       effect: () => {
-        if (this.inventoryService.heirloomSlots() < 3) {
+        if (this.inventoryService.heirloomSlots() < 2) {
           this.inventoryService.heirloomSlots.set(3);
+        }
+      },
+      unlocked: false,
+    },
+    {
+      name: 'Ring of Holding',
+      description:
+        'Your storage ring has improved to be able to preserve five stacks of items for your next reincarnation.',
+      hint: 'Strong family bonds have advantages.',
+      check: () => {
+        return this.characterService.bloodlineRank >= 4;
+      },
+      effect: () => {
+        if (this.inventoryService.heirloomSlots() < 5) {
+          this.inventoryService.heirloomSlots.set(5);
+        }
+      },
+      unlocked: false,
+    },
+    {
+      name: 'Finger TARDIS',
+      description:
+        'Your storage ring has improved to be able to preserve seven stacks of items for your next reincarnation.',
+      hint: 'Strong family bonds have advantages.',
+      check: () => {
+        return this.characterService.bloodlineRank >= 6;
+      },
+      effect: () => {
+        if (this.inventoryService.heirloomSlots() < 7) {
+          this.inventoryService.heirloomSlots.set(7);
         }
       },
       unlocked: false,
