@@ -54,23 +54,19 @@ export class InventoryPanelComponent {
 
   slotClicked(index: number, event: MouseEvent): void {
     event.stopPropagation();
-    const item = this.inventoryService.itemStacks[index];
+    const itemStack = this.inventoryService.itemStacks[index];
+    if (!itemStack.item) {
+      return;
+    }
     if (event.shiftKey || event.altKey) {
-      let oldSelected = null;
-      if (oldSelected !== item) {
-        oldSelected = this.inventoryService.selectedItem;
-      }
-      this.inventoryService.selectedItem = item;
-      this.use();
-      this.inventoryService.selectedItem = oldSelected;
+      this.inventoryService.useItemStack(itemStack);
     } else if (event.ctrlKey || event.metaKey) {
-      this.inventoryService.selectedItem = item;
-      this.autoUse();
+      this.inventoryService.autoUse(itemStack.item);
     } else {
-      if (this.inventoryService.selectedItem === item) {
+      if (this.inventoryService.selectedItem === itemStack) {
         this.inventoryService.selectedItem = this.inventoryService.getEmptyItemStack();
       } else {
-        this.inventoryService.selectedItem = item;
+        this.inventoryService.selectedItem = itemStack;
       }
     }
     this.inventoryService.updateDisplayValues();
@@ -82,8 +78,9 @@ export class InventoryPanelComponent {
     const item = this.inventoryService.itemStacks[index];
     this.inventoryService.selectedItem = item;
     if (this.inventoryService.selectedItem) {
-      this.inventoryService.equip(this.inventoryService.selectedItem);
-      this.inventoryService.selectedItem = this.inventoryService.getEmptyItemStack();
+      if (this.inventoryService.equip(this.inventoryService.selectedItem)) {
+        this.inventoryService.selectedItem = this.inventoryService.getEmptyItemStack();
+      }
     }
     this.inventoryService.updateDisplayValues();
   }

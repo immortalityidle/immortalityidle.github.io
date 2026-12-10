@@ -2265,6 +2265,9 @@ export class InventoryService {
         if (index !== -1) {
           this.setItemEmptyStack(index);
         }
+        if (itemStack === this.selectedItem) {
+          this.selectedItem = this.getEmptyItemStack();
+        }
       } else {
         this.fixIdByStack(itemStack);
       }
@@ -2422,7 +2425,7 @@ export class InventoryService {
     }
   }
 
-  equip(itemStack: ItemStack, onlyIfEmpty = false): void {
+  equip(itemStack: ItemStack, onlyIfEmpty = false): boolean {
     // return the item already in the slot to the inventory, if any
     const item = itemStack.item;
 
@@ -2433,30 +2436,30 @@ export class InventoryService {
           if (this.characterService.itemPouches[i].item?.name === item.name) {
             this.characterService.itemPouches[i].quantity += itemStack.quantity;
             this.setItemEmptyStack(index);
-            return;
+            return true;
           }
         }
         // didn't find a stack of the same name, add it if we can
         for (let i = 0; i < this.characterService.itemPouches.length; i++) {
           if (!this.characterService.itemPouches[i].item) {
             this.moveToPouch(index, i);
-            return;
+            return true;
           }
         }
       }
 
-      return;
+      return false;
     }
 
     if (this.noWeapons && (item.slot === 'leftHand' || item.slot === 'rightHand')) {
       // can't equip weapons and this is a weapon, bail out
-      return;
+      return false;
     }
     if (
       this.noArmor &&
       (item.slot === 'head' || item.slot === 'body' || item.slot === 'legs' || item.slot === 'feet')
     ) {
-      return;
+      return false;
     }
 
     const itemToEquip = this.characterService.equipment[item.slot];
@@ -2464,7 +2467,7 @@ export class InventoryService {
       // already have something equipped in that slot
       if (onlyIfEmpty) {
         // don't replace the item, bail out
-        return;
+        return false;
       }
       // put the replaced item back in the inventory
       this.addItem(itemToEquip, 1, 0, true, true);
@@ -2478,6 +2481,7 @@ export class InventoryService {
     if (index !== -1) {
       this.stashedItemStacks.splice(index, 1);
     }
+    return true;
   }
 
   equipBest(slot: EquipmentPosition) {

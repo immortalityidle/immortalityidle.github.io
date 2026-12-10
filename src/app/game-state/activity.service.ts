@@ -3124,7 +3124,7 @@ export class ActivityService {
       'Open your own tannery.',
       'Fashion!',
     ],
-    yinYangEffect: [YinYangEffect.Balance, YinYangEffect.Balance, YinYangEffect.Balance, YinYangEffect.Balance],
+    yinYangEffect: [YinYangEffect.Both, YinYangEffect.Both, YinYangEffect.Both, YinYangEffect.Both],
     consequenceDescription: [
       'Increases speed and toughness and provides a little money.',
       'Increases speed and toughness and provides a little money. You may make something you want to keep now and then.',
