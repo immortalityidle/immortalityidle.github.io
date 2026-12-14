@@ -157,6 +157,7 @@ export interface Activity {
   impossibleTaskIndex?: number;
   hells?: number[];
   downgradable?: boolean;
+  moneyCost: number[]; // this is for display purposes only, only populate it where we want the exact amount to be shown
 }
 
 export interface ActivityLoopEntry {

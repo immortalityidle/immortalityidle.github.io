@@ -1359,6 +1359,7 @@ export class ActivityService {
     requirements: [{}],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   ForgeChains: Activity = {
@@ -1395,6 +1396,7 @@ export class ActivityService {
     requirements: [{}],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   AttachChains: Activity = {
@@ -1458,6 +1460,7 @@ export class ActivityService {
     requirements: [{}],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   MakeBrick: Activity = {
@@ -1492,6 +1495,7 @@ export class ActivityService {
     requirements: [{}],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   MakeScaffold: Activity = {
@@ -1528,6 +1532,7 @@ export class ActivityService {
     requirements: [{}],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   MakeMortar: Activity = {
@@ -1568,6 +1573,7 @@ export class ActivityService {
     requirements: [{}],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   BuildTower: Activity = {
@@ -1654,6 +1660,7 @@ export class ActivityService {
     requirements: [{}],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   ResearchWind: Activity = {
@@ -1695,6 +1702,7 @@ export class ActivityService {
     requirements: [{}],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   TameWinds: Activity = {
@@ -1750,6 +1758,7 @@ export class ActivityService {
     requirements: [{}],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   LearnToFly: Activity = {
@@ -1806,6 +1815,7 @@ export class ActivityService {
     requirements: [{}],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   OfferDragonFood: Activity = {
@@ -1851,6 +1861,7 @@ export class ActivityService {
     requirements: [{}],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   OfferDragonWealth: Activity = {
@@ -1902,6 +1913,7 @@ export class ActivityService {
     requirements: [{}],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   TalkToDragon: Activity = {
@@ -1956,6 +1968,7 @@ export class ActivityService {
     requirements: [{}],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   GatherArmies: Activity = {
@@ -2014,6 +2027,7 @@ export class ActivityService {
     requirements: [{}],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   ConquerTheNation: Activity = {
@@ -2063,6 +2077,7 @@ export class ActivityService {
     requirements: [{}],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   MoveStars: Activity = {
@@ -2100,6 +2115,7 @@ export class ActivityService {
     requirements: [{}],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   OddJobs: Activity = {
@@ -2135,6 +2151,7 @@ export class ActivityService {
     unlocked: true,
     discovered: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   Resting: Activity = {
@@ -2272,6 +2289,7 @@ export class ActivityService {
     unlocked: true,
     discovered: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0, 0, 0, 0, 0],
   };
 
   Begging: Activity = {
@@ -2380,6 +2398,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0, 0, 0, 0],
   };
 
   Cooking: Activity = {
@@ -2484,6 +2503,7 @@ export class ActivityService {
     divinityRequired: [false, false, true],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0, 0, 0],
   };
 
   Blacksmithing: Activity = {
@@ -2655,6 +2675,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 2,
+    moneyCost: [0, 0, 0, 0],
   };
 
   GatherHerbs: Activity = {
@@ -2690,6 +2711,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   Alchemy: Activity = {
@@ -2832,6 +2854,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 2,
+    moneyCost: [0, 0, 0, 0],
   };
 
   Merchant: Activity = {
@@ -2917,6 +2940,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0, 0, 0, 0],
   };
 
   ChopWood: Activity = {
@@ -2950,6 +2974,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   Woodworking: Activity = {
@@ -3110,6 +3135,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 2,
+    moneyCost: [0, 0, 0, 0],
   };
 
   Leatherworking: Activity = {
@@ -3269,6 +3295,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 2,
+    moneyCost: [0, 0, 0, 0],
   };
 
   FormationCreation: Activity = {
@@ -3422,6 +3449,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 2,
+    moneyCost: [0, 0, 0, 0],
   };
 
   Plowing: Activity = {
@@ -3460,6 +3488,7 @@ export class ActivityService {
     unlocked: false,
     relockable: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   Clearing: Activity = {
@@ -3498,6 +3527,7 @@ export class ActivityService {
     unlocked: false,
     relockable: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   Farming: Activity = {
@@ -3546,6 +3576,7 @@ export class ActivityService {
     unlocked: false,
     relockable: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   Mining: Activity = {
@@ -3585,6 +3616,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   Smelting: Activity = {
@@ -3623,6 +3655,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   Hunting: Activity = {
@@ -3675,6 +3708,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   Fishing: Activity = {
@@ -3724,6 +3758,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   Burning: Activity = {
@@ -3755,6 +3790,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   BalanceChi: Activity = {
@@ -3810,6 +3846,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   BodyCultivation: Activity = {
@@ -3851,6 +3888,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   MindCultivation: Activity = {
@@ -3889,6 +3927,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   CoreCultivation: Activity = {
@@ -3934,6 +3973,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   SoulCultivation: Activity = {
@@ -4081,6 +4121,7 @@ export class ActivityService {
     unlocked: false,
     skipApprenticeshipLevel: 0,
     downgradable: true,
+    moneyCost: [0, 0, 0],
   };
 
   InfuseEquipment: Activity = {
@@ -4116,6 +4157,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   InfuseBody: Activity = {
@@ -4165,6 +4207,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   ExtendLife: Activity = {
@@ -4210,6 +4253,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   Recruiting: Activity = {
@@ -4221,7 +4265,7 @@ export class ActivityService {
     description: ['Look for followers willing to serve you.'],
     yinYangEffect: [YinYangEffect.Yang],
     consequenceDescription: [
-      'Costs 1M taels. Gives you a small chance of finding a follower, if you are powerful enough to attract any.',
+      'Gives you a small chance of finding a follower, if you are powerful enough to attract any.',
     ],
     consequence: [
       () => {
@@ -4258,6 +4302,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [1000000],
   };
 
   TrainingFollowers: Activity = {
@@ -4290,6 +4335,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   Taunting: Activity = {
@@ -4320,6 +4366,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   CombatTraining: Activity = {
@@ -4353,6 +4400,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   PetRecruiting: Activity = {
@@ -4397,6 +4445,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   PetTraining: Activity = {
@@ -4443,6 +4492,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   PurifyGems: Activity = {
@@ -4487,6 +4537,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   ExtractGems: Activity = {
@@ -4521,6 +4572,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   SynthesizingGems: Activity = {
@@ -4561,6 +4613,7 @@ export class ActivityService {
     conceptRequirements: [CONCEPT_CREATION],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   RefineTechniques: Activity = {
@@ -4624,6 +4677,7 @@ export class ActivityService {
     ],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   ManipulateEnergy: Activity = {
@@ -4656,6 +4710,7 @@ export class ActivityService {
     divinityRequired: [true],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   BurnMoney: Activity = {
@@ -4666,7 +4721,7 @@ export class ActivityService {
     activityType: ActivityType.BurnMoney,
     description: ['Burn mortal realm money to receive hell money.'],
     yinYangEffect: [YinYangEffect.None],
-    consequenceDescription: ['Burns a huge pile of mortal money (one million taels). Gives you some hell money.'],
+    consequenceDescription: ['Burns a huge pile of mortal money. Gives you some hell money.'],
     consequence: [
       () => {
         if (this.characterService.money < 1e6) {
@@ -4693,6 +4748,7 @@ export class ActivityService {
     requirements: [{}],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [1e6],
   };
 
   hellRecruiting: Activity = {
@@ -4743,6 +4799,7 @@ export class ActivityService {
     unlocked: false,
     discovered: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   Rehabilitation: Activity = {
@@ -4791,6 +4848,7 @@ export class ActivityService {
     unlocked: false,
     discovered: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   HonorAncestors: Activity = {
@@ -4826,6 +4884,7 @@ export class ActivityService {
     unlocked: true,
     discovered: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   CopperMining: Activity = {
@@ -4858,6 +4917,7 @@ export class ActivityService {
     unlocked: true,
     discovered: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   ForgeHammer: Activity = {
@@ -4910,6 +4970,7 @@ export class ActivityService {
     unlocked: true,
     discovered: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   ClimbMountain: Activity = {
@@ -4953,6 +5014,7 @@ export class ActivityService {
     unlocked: true,
     discovered: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   AttackClimbers: Activity = {
@@ -4976,6 +5038,7 @@ export class ActivityService {
     unlocked: true,
     discovered: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   MeltMountain: Activity = {
@@ -5024,6 +5087,7 @@ export class ActivityService {
     unlocked: true,
     discovered: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   FreezeMountain: Activity = {
@@ -5069,6 +5133,7 @@ export class ActivityService {
     unlocked: true,
     discovered: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   HealAnimals: Activity = {
@@ -5099,6 +5164,7 @@ export class ActivityService {
     unlocked: true,
     discovered: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   LiftBoulder: Activity = {
@@ -5127,6 +5193,7 @@ export class ActivityService {
     unlocked: true,
     discovered: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   HellSwim: Activity = {
@@ -5154,6 +5221,7 @@ export class ActivityService {
     unlocked: true,
     discovered: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   SearchForExit: Activity = {
@@ -5192,6 +5260,7 @@ export class ActivityService {
     unlocked: true,
     discovered: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   TeachTheWay: Activity = {
@@ -5229,6 +5298,7 @@ export class ActivityService {
     unlocked: true,
     discovered: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   Interrogate: Activity = {
@@ -5269,6 +5339,7 @@ export class ActivityService {
     unlocked: true,
     discovered: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   RecoverTreasure: Activity = {
@@ -5314,6 +5385,7 @@ export class ActivityService {
     unlocked: true,
     discovered: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   ReplaceTreasure: Activity = {
@@ -5356,6 +5428,7 @@ export class ActivityService {
     unlocked: true,
     discovered: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   EndureTheMill: Activity = {
@@ -5391,6 +5464,7 @@ export class ActivityService {
     unlocked: true,
     discovered: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   ExamineContracts: Activity = {
@@ -5428,6 +5502,7 @@ export class ActivityService {
     unlocked: true,
     discovered: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   HellOddJobs: Activity = {
@@ -5463,6 +5538,7 @@ export class ActivityService {
     unlocked: true,
     discovered: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   ContemplateFire: Activity = {
@@ -5491,6 +5567,7 @@ export class ActivityService {
     divinityRequired: [true],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   ContemplateWater: Activity = {
@@ -5519,6 +5596,7 @@ export class ActivityService {
     divinityRequired: [true],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   ContemplateEarth: Activity = {
@@ -5547,6 +5625,7 @@ export class ActivityService {
     divinityRequired: [true],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   ContemplateMetal: Activity = {
@@ -5575,6 +5654,7 @@ export class ActivityService {
     divinityRequired: [true],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   ContemplateWood: Activity = {
@@ -5603,6 +5683,7 @@ export class ActivityService {
     divinityRequired: [true],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   escapeHell: Activity = {
@@ -5625,6 +5706,7 @@ export class ActivityService {
     discovered: true,
     skipApprenticeshipLevel: 0,
     resourceUse: [{}],
+    moneyCost: [0],
   };
 
   returnToHell: Activity = {
@@ -5646,6 +5728,7 @@ export class ActivityService {
     discovered: true,
     skipApprenticeshipLevel: 0,
     resourceUse: [{}],
+    moneyCost: [0],
   };
 
   FinishHell: Activity = {
@@ -5668,6 +5751,7 @@ export class ActivityService {
     resourceUse: [{}],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   PortalToMortalRealm: Activity = {
@@ -5690,6 +5774,7 @@ export class ActivityService {
     discovered: true,
     skipApprenticeshipLevel: 0,
     resourceUse: [{}],
+    moneyCost: [0],
   };
 
   PortalToDivineRealm: Activity = {
@@ -5712,6 +5797,7 @@ export class ActivityService {
     discovered: true,
     skipApprenticeshipLevel: 0,
     resourceUse: [{}],
+    moneyCost: [0],
   };
 
   PortalToFireRealm: Activity = {
@@ -5734,6 +5820,7 @@ export class ActivityService {
     discovered: true,
     skipApprenticeshipLevel: 0,
     resourceUse: [{}],
+    moneyCost: [0],
   };
 
   PortalToEarthRealm: Activity = {
@@ -5756,6 +5843,7 @@ export class ActivityService {
     discovered: true,
     skipApprenticeshipLevel: 0,
     resourceUse: [{}],
+    moneyCost: [0],
   };
 
   PortalToWaterRealm: Activity = {
@@ -5778,6 +5866,7 @@ export class ActivityService {
     discovered: true,
     skipApprenticeshipLevel: 0,
     resourceUse: [{}],
+    moneyCost: [0],
   };
 
   PortalToMetalRealm: Activity = {
@@ -5800,6 +5889,7 @@ export class ActivityService {
     discovered: true,
     skipApprenticeshipLevel: 0,
     resourceUse: [{}],
+    moneyCost: [0],
   };
 
   PortalToWoodRealm: Activity = {
@@ -5822,6 +5912,7 @@ export class ActivityService {
     discovered: true,
     skipApprenticeshipLevel: 0,
     resourceUse: [{}],
+    moneyCost: [0],
   };
 
   AvatarPortal: Activity = {
@@ -5850,6 +5941,7 @@ export class ActivityService {
     discovered: true,
     skipApprenticeshipLevel: 0,
     resourceUse: [{}],
+    moneyCost: [0],
   };
 
   ReturnToGodhoodPortal: Activity = {
@@ -5876,6 +5968,7 @@ export class ActivityService {
     discovered: true,
     skipApprenticeshipLevel: 0,
     resourceUse: [{}],
+    moneyCost: [0],
   };
 
   PortalToPhilosopherStates: Activity = {
@@ -5900,6 +5993,7 @@ export class ActivityService {
     discovered: true,
     skipApprenticeshipLevel: 0,
     resourceUse: [{}],
+    moneyCost: [0],
   };
 
   DeliverMessages: Activity = {
@@ -5950,6 +6044,7 @@ export class ActivityService {
     divinityRequired: [true],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   ProvideWine: Activity = {
@@ -5983,6 +6078,7 @@ export class ActivityService {
     divinityRequired: [true],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   MoonlightTracking: Activity = {
@@ -6036,6 +6132,7 @@ export class ActivityService {
     divinityRequired: [true],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   SpaDay: Activity = {
@@ -6121,6 +6218,7 @@ export class ActivityService {
     divinityRequired: [true],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   CraftWithHephaestus: Activity = {
@@ -6231,6 +6329,7 @@ export class ActivityService {
     divinityRequired: [true],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   PullTheSun: Activity = {
@@ -6302,6 +6401,7 @@ export class ActivityService {
     divinityRequired: [true],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   ForgeDivineChains: Activity = {
@@ -6337,6 +6437,7 @@ export class ActivityService {
     requirements: [{}],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   SearchForPersephone: Activity = {
@@ -6360,6 +6461,7 @@ export class ActivityService {
     divinityRequired: [true],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   BoardGames: Activity = {
@@ -6396,6 +6498,7 @@ export class ActivityService {
     divinityRequired: [true],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   HuntTyphon: Activity = {
@@ -6445,6 +6548,7 @@ export class ActivityService {
     divinityRequired: [true],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   FishingWithPoseidon: Activity = {
@@ -6498,6 +6602,7 @@ export class ActivityService {
     divinityRequired: [true],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   SpeakWithDemeter: Activity = {
@@ -6568,6 +6673,7 @@ export class ActivityService {
     divinityRequired: [true],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   OfferDemeterWealth: Activity = {
@@ -6642,6 +6748,7 @@ export class ActivityService {
     divinityRequired: [true],
     unlocked: false,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   MineDarklightGems: Activity = {
@@ -6688,6 +6795,7 @@ export class ActivityService {
     divinityRequired: [true],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   PrepareFeast: Activity = {
@@ -6836,6 +6944,7 @@ export class ActivityService {
     divinityRequired: [true],
     unlocked: true,
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 
   UpgradeMenagerie: Activity = {
@@ -6871,6 +6980,7 @@ export class ActivityService {
       },
     ],
     skipApprenticeshipLevel: 0,
+    moneyCost: [0],
   };
 }
 /* eslint-enable @typescript-eslint/ban-ts-comment */

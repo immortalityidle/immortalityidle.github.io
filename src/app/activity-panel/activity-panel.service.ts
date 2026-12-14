@@ -7,7 +7,7 @@ import { Activity } from '../game-state/activity';
 import { BattleService } from '../game-state/battle.service';
 import { LogService, LogTopic } from '../game-state/log.service';
 import { MainLoopService } from '../game-state/main-loop.service';
-import { BigNumberPipe } from '../pipes';
+import { BigNumberPipe, DisplayPricePipe } from '../pipes';
 import { AppService } from '../app.service';
 
 @Injectable({
@@ -22,9 +22,11 @@ export class ActivityPanelService {
   private logService = inject(LogService);
   private mainLoopService = inject(MainLoopService);
   private bigNumberPipe: BigNumberPipe;
+  private displayPrice: DisplayPricePipe;
 
   constructor(private injector: Injector) {
     this.bigNumberPipe = this.injector.get(BigNumberPipe);
+    this.displayPrice = this.injector.get(DisplayPricePipe);
   }
 
   public doActivity(activity: Activity) {
@@ -65,6 +67,9 @@ export class ActivityPanelService {
         value /= this.characterService.qiCompressionLevel + 1;
       }
       bodyString += '\nUses ' + this.bigNumberPipe.transform(value) + ' ' + key + '.';
+    }
+    if (activity.moneyCost[activity.level] !== 0) {
+      bodyString += '\n\nCosts ' + this.displayPrice.transform(activity.moneyCost[activity.level]) + ' taels.';
     }
     bodyString += this.activityService.getYinYangDescription(activity.yinYangEffect[activity.level]);
     if (activity.projectionOnly) {

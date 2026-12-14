@@ -1017,6 +1017,7 @@ export class HellService {
             unlocked: true,
             skipApprenticeshipLevel: 0,
             resourceUse: [],
+            moneyCost: [0],
           });
         }
         if (allComplete) {

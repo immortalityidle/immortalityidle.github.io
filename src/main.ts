@@ -12,7 +12,7 @@ import { KtdGridModule } from '@katoid/angular-grid-layout';
 import { MatDialogModule } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTabsModule } from '@angular/material/tabs';
-import { BigNumberPipe } from './app/pipes';
+import { BigNumberPipe, DisplayPricePipe } from './app/pipes';
 
 const materialModules = [MatDialogModule, MatIconModule, MatTabsModule];
 
@@ -34,6 +34,7 @@ bootstrapApplication(AppComponent, {
     ),
     TitleCasePipe,
     BigNumberPipe,
+    DisplayPricePipe,
     MatSnackBar,
     provideAnimations(),
   ],

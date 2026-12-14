@@ -1066,6 +1066,35 @@ export class InventoryService {
     if (this.herbalUnderstanding) {
       extraDescription = '<br>Can be used to produce pills that increase your ' + herb.attribute + '.';
     }
+    if (this.autoSellOldHerbsEnabled && !skipSnobbery) {
+      // sell any herb of the same type that are cheaper than what we just picked
+      const oldHerbStacks = this.itemStacks.filter(
+        (itemStack, index) =>
+          index >= this.heirloomSlots() &&
+          itemStack.item?.type === 'herb' &&
+          itemStack.item.subtype === herb.name &&
+          itemStack.item.value < (grade + 1) * 10
+      );
+      for (const stackToSell of oldHerbStacks) {
+        this.sell(stackToSell, stackToSell.quantity);
+      }
+
+      //check to see if better herbs of the same type are in the inventory already
+      const betterHerbStack = this.itemStacks.find(
+        (itemStack, index) =>
+          index >= this.heirloomSlots() &&
+          itemStack.item?.type === 'herb' &&
+          itemStack.item.subtype === herb.name &&
+          itemStack.item.value > (grade + 1) * 10
+      );
+      if (betterHerbStack) {
+        // found better herbs, sell the incoming herbs
+        if (!this.hellService?.inHell()) {
+          this.characterService.updateMoney(quantity * (grade + 1) * 10);
+        }
+        return;
+      }
+    }
     this.addItem(
       {
         id: 'herb_' + herb.name + grade,
@@ -1081,19 +1110,6 @@ export class InventoryService {
       },
       quantity
     );
-    if (this.autoSellOldHerbsEnabled && !skipSnobbery) {
-      // sell any herb of the same type that are cheaper than what we just picked
-      const oldHerbStacks = this.itemStacks.filter(
-        (itemStack, index) =>
-          index >= this.heirloomSlots() &&
-          itemStack.item?.type === 'herb' &&
-          itemStack.item.subtype === herb.name &&
-          itemStack.item.value < (grade + 1) * 10
-      );
-      for (const stackToSell of oldHerbStacks) {
-        this.sell(stackToSell, stackToSell.quantity);
-      }
-    }
   }
 
   generateSpiritGem(grade: number, flavor = ENERGY_SPIRIT): Item {
