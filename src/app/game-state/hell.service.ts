@@ -1126,9 +1126,11 @@ export class HellService {
       },
       entryEffect: () => {
         this.inventoryService.stashWeapons();
+        this.inventoryService.noWeapons = true;
       },
       exitEffect: () => {
         this.inventoryService.restoreWeapons();
+        this.inventoryService.noWeapons = false;
       },
       completeEffect: () => {
         this.logService.log(
@@ -1257,10 +1259,14 @@ export class HellService {
       entryEffect: () => {
         this.inventoryService.stashWeapons();
         this.inventoryService.stashArmor();
+        this.inventoryService.noWeapons = true;
+        this.inventoryService.noArmor = true;
       },
       exitEffect: () => {
         this.inventoryService.restoreWeapons();
         this.inventoryService.restoreArmor();
+        this.inventoryService.noWeapons = false;
+        this.inventoryService.noArmor = false;
       },
       dailyEffect: () => {
         // take damage from the steam and get robbed by ruffians
