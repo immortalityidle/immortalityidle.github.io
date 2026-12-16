@@ -717,6 +717,8 @@ export class CharacterService {
   availableForms = [FORM_HUMAN];
   currentForm = FORM_HUMAN;
   displayPriceDivider = signal<number>(1);
+  dailyMoneyIn = 0;
+  dailyMoneyOut = 0;
 
   constructor(
     private injector: Injector,
@@ -736,6 +738,11 @@ export class CharacterService {
     for (const key in keys) {
       this.highestAttributes[keys[key]] = signal<number>(0);
     }
+
+    mainLoopService.startDaySubject.subscribe(() => {
+      this.dailyMoneyIn = 0;
+      this.dailyMoneyOut = 0;
+    });
 
     mainLoopService.tickSubject.subscribe(() => {
       if (this.skipTicks) {
@@ -1510,8 +1517,10 @@ export class CharacterService {
       if (amount > 0) {
         const multiplier = 1 + Math.pow(this.fengshuiScore, 1.5) / 100;
         amount *= multiplier;
+        this.dailyMoneyIn += amount;
       } else {
         amount /= this.getPriceDivider();
+        this.dailyMoneyOut += Math.abs(amount);
       }
       this.money += amount;
       if (this.showUpdateAnimations && !this.appService.isMobile()) {

@@ -209,6 +209,7 @@ export class FollowersService {
   noHumans = false;
   menagerieUnlocked = false;
   menagerieDescription = signal<string>('');
+  foodEatenToday = 0;
 
   hqs: HQ[] = [
     {
@@ -1515,13 +1516,8 @@ export class FollowersService {
       }
     }
     if (this.hqs[effectiveHQLevel].foodPerDay > 0) {
-      this.inventoryService.consume(
-        'food',
-        this.hqs[effectiveHQLevel].foodPerDay * this.followers.length,
-        true,
-        false,
-        foodSubType
-      );
+      this.foodEatenToday = this.hqs[effectiveHQLevel].foodPerDay * this.followers.length;
+      this.inventoryService.consume('food', this.foodEatenToday, true, false, foodSubType);
     }
 
     // get the benefits

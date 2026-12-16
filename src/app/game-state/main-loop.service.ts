@@ -40,6 +40,7 @@ export class MainLoopService {
 
   battleService?: BattleService;
 
+  startDaySubject = new Subject<number>();
   breakfastSubject = new Subject<number>();
   dinnerSubject = new Subject<number>();
   tickSubject = new Subject<number>();
@@ -269,6 +270,7 @@ export class MainLoopService {
       this.battleTickSubject.next(1);
     } else {
       // tick a day
+      this.startDaySubject.next(1);
       this.breakfastSubject.next(1);
       this.daysSinceLongTick++;
       this.daysSinceYearOrLongTick++;

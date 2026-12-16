@@ -6,6 +6,80 @@
   <div class="statisticsDiv">
     <br>
     <br>
+    <span>Things that happened yesterday</span>
+    <table>
+      <tr>
+        <td>
+          Income:
+        </td>
+        <td>
+          {{characterService.dailyMoneyIn | bigNumber }} Taels
+        </td>
+      </tr>
+      <tr>
+        <td>
+          Expenses:
+        </td>
+        <td>
+          {{characterService.dailyMoneyOut | bigNumber }} Taels
+        </td>
+      </tr>
+      <tr>
+        <td>
+          Food items you ate:
+        </td>
+        <td>
+          {{inventoryService.foodEatenToday | bigNumber }}
+        </td>
+      </tr>
+      <tr>
+        <td>
+          Meals you ate:
+        </td>
+        <td>
+          {{inventoryService.mealsEatenToday | bigNumber }}
+        </td>
+      </tr>
+      <tr>
+        <td>
+          Food items your followers ate:
+        </td>
+        <td>
+          {{followersService.foodEatenToday | bigNumber }}
+        </td>
+      </tr>
+      @for (item of inventoryService.newItemsToday | keyvalue; track item.key) {
+        <tr>
+          <td>
+            New {{item.key}} items:
+          </td>
+          <td>
+            {{ item.value }}
+          </td>
+        </tr>
+      }
+      @for (item of inventoryService.soldItemsToday | keyvalue; track item.key) {
+        <tr>
+          <td>
+            Sold {{item.key}} items:
+          </td>
+          <td>
+            {{ item.value }}
+          </td>
+        </tr>
+      }
+      @for (item of inventoryService.usedItemsToday | keyvalue; track item.key) {
+        <tr>
+          <td>
+            Used {{item.key}} items:
+          </td>
+          <td>
+            {{ item.value }}
+          </td>
+        </tr>
+      }
+    </table>
+    <br>
     <span>Game Engine Performance</span>
     <table>
       <tr>
@@ -254,7 +328,7 @@
           Follower recruited:
         </td>
         <td>
-          {{followerService.totalRecruited}}
+          {{followersService.totalRecruited}}
         </td>
       </tr>
       <tr>
@@ -262,7 +336,7 @@
           Followers recruited lately:
         </td>
         <td>
-          {{followerService.followersRecruited}}
+          {{followersService.followersRecruited}}
         </td>
       </tr>
       <tr>
@@ -270,7 +344,7 @@
           Followers died:
         </td>
         <td>
-          {{followerService.totalDied}}
+          {{followersService.totalDied}}
         </td>
       </tr>
       <tr>
@@ -278,7 +352,7 @@
           Followers dismissed:
         </td>
         <td>
-          {{followerService.totalDismissed}}
+          {{followersService.totalDismissed}}
         </td>
       </tr>
       <tr>
@@ -286,7 +360,7 @@
           Highest follower level:
         </td>
         <td>
-          {{followerService.highestLevel}}
+          {{followersService.highestLevel}}
         </td>
       </tr>
       <tr>

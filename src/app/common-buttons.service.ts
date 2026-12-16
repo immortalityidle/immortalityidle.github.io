@@ -92,8 +92,8 @@ export class CommonButtonsService {
 
   statisticsClicked() {
     this.dialog.open(StatisticsPanelComponent, {
-      width: this.appService.isMobile() ? '100vw' : undefined,
-      maxWidth: this.appService.isMobile() ? '100vw' : undefined,
+      width: this.appService.isMobile() ? '100vw' : '600px',
+      maxWidth: this.appService.isMobile() ? '100vw' : '600px',
       maxHeight: '100vh',
       autoFocus: false,
     });

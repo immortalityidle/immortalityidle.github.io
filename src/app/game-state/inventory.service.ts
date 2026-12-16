@@ -301,6 +301,7 @@ export class InventoryService {
   herbCounter = 0;
   gemsAcquired = 0;
   foodEatenToday = 0;
+  mealsEatenToday = 0;
   maxFoodPerDay = 10;
   heirloomSlots = signal<number>(0);
   daysGorged = 0;
@@ -318,6 +319,9 @@ export class InventoryService {
   craftInputRotations: { [key: string]: number } = {};
   skipTicks = false;
   noItems = false;
+  newItemsToday: { [key: string]: number } = {};
+  soldItemsToday: { [key: string]: number } = {};
+  usedItemsToday: { [key: string]: number } = {};
 
   constructor(
     private injector: Injector,
@@ -379,6 +383,14 @@ export class InventoryService {
     for (let i = 0; i < this.maxItems; i++) {
       this.itemStacks.push(this.getEmptyItemStack());
     }
+
+    mainLoopService.startDaySubject.subscribe(() => {
+      this.foodEatenToday = 0;
+      this.mealsEatenToday = 0;
+      this.newItemsToday = {};
+      this.soldItemsToday = {};
+      this.usedItemsToday = {};
+    });
 
     mainLoopService.breakfastSubject.subscribe(() => {
       if (this.skipTicks) {
@@ -1621,8 +1633,6 @@ export class InventoryService {
   }
 
   eatBreakfast(): void {
-    this.foodEatenToday = 0;
-
     if (
       this.autoEatUnlocked() &&
       (this.autoEatNutrition || this.autoEatHealth || this.autoEatStamina || this.autoEatQi || this.autoEatAll)
@@ -1766,6 +1776,7 @@ export class InventoryService {
       this.characterService.foodLifespan = maxLifespanIncrease;
     }
     if (foodItem.subtype === 'meal') {
+      this.mealsEatenToday += quantity;
       this.characterService.status.stamina.max += (quantity * value * bonusMultiplier) / 100;
       if (this.characterService.status.nutrition.max < 200) {
         this.characterService.status.nutrition.max += 0.1;
@@ -1797,6 +1808,12 @@ export class InventoryService {
       return -1;
     }
     let firstStack = -1;
+
+    let type_subtype = item.type;
+    if (item.subtype) {
+      type_subtype += ' (' + item.subtype + ')';
+    }
+    this.newItemsToday[type_subtype] = (this.newItemsToday[type_subtype] || 0) + quantity;
 
     if (!skipStacking) {
       quantity = Math.floor(quantity); // whole numbers of items only
@@ -1938,6 +1955,7 @@ export class InventoryService {
             if (balanceItem.sellNumber < 1) {
               break; // dump to inventory if user enters balance numbers under 1
             } else {
+              this.soldItemsToday[type_subtype] = (this.newItemsToday[type_subtype] || 0) + quantity;
               this.characterService.updateMoney(item.value * quantity); // Sell it all
               return -1;
             }
@@ -1963,10 +1981,16 @@ export class InventoryService {
             if (balanceItem.index < balanceItem.useNumber + balanceItem.sellNumber) {
               // sell the item
               if (modulo + balanceItem.index < balanceItem.useNumber + balanceItem.sellNumber) {
+                this.soldItemsToday[type_subtype] = (this.newItemsToday[type_subtype] || 0) + modulo;
                 this.characterService.updateMoney(item.value * modulo);
                 balanceItem.index += modulo;
                 break;
               } else {
+                this.soldItemsToday[type_subtype] =
+                  (this.newItemsToday[type_subtype] || 0) +
+                  balanceItem.useNumber +
+                  balanceItem.sellNumber -
+                  balanceItem.index;
                 this.characterService.updateMoney(
                   item.value * (balanceItem.useNumber + balanceItem.sellNumber - balanceItem.index)
                 );
@@ -2022,6 +2046,7 @@ export class InventoryService {
             itemStack.item.subtype === item.subtype &&
             itemStack.item.value < item.value
           ) {
+            this.soldItemsToday[type_subtype] = (this.newItemsToday[type_subtype] || 0) + itemStack.quantity;
             this.characterService.updateMoney(itemStack.item.value * itemStack.quantity);
             this.setItemEmptyStack(i);
           }
@@ -2037,6 +2062,7 @@ export class InventoryService {
           if (numberToSell > 0) {
             // can't make money selling in hell
             if (!this.hellService?.inHell()) {
+              this.soldItemsToday[type_subtype] = (this.newItemsToday[type_subtype] || 0) + numberToSell;
               this.characterService.updateMoney(item.value * numberToSell);
             }
             quantity -= numberToSell;
@@ -2183,6 +2209,13 @@ export class InventoryService {
       // don't sell infinitely valuable things.
       return;
     }
+
+    let type_subtype = itemStack.item.type;
+    if (itemStack.item.subtype) {
+      type_subtype += ' (' + itemStack.item.subtype + ')';
+    }
+    this.soldItemsToday[type_subtype] = (this.newItemsToday[type_subtype] || 0) + quantity;
+
     this.lifetimeSoldItems += quantity;
     if (itemStack.item.type === LOOT_TYPE_GEM) {
       this.lifetimeGemsSold += quantity;
@@ -2307,6 +2340,11 @@ export class InventoryService {
       return eaten;
     } else {
       this.lifetimeUsedItems++;
+      let type_subtype = item.type;
+      if (item.subtype) {
+        type_subtype += ' (' + item.subtype + ')';
+      }
+      this.usedItemsToday[type_subtype] = (this.newItemsToday[type_subtype] || 0) + quantity;
     }
     if (this.noDrugs && (item.type === 'potion' || item.type === 'pill')) {
       return 0;

@@ -36,7 +36,7 @@ export class StatisticsPanelComponent {
     public inventoryService: InventoryService,
     public homeService: HomeService,
     public farmService: FarmService,
-    public followerService: FollowersService,
+    public followersService: FollowersService,
     public characterService: CharacterService,
     public battleService: BattleService,
     public activityService: ActivityService,
