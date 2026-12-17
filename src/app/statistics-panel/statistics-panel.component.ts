@@ -30,6 +30,8 @@ import { MatDialogClose } from '@angular/material/dialog';
   ],
 })
 export class StatisticsPanelComponent {
+  showDailyStatistics = false;
+
   constructor(
     public mainLoopService: MainLoopService,
     public storeService: StoreService,

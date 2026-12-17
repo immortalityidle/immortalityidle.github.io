@@ -6,80 +6,97 @@
   <div class="statisticsDiv">
     <br>
     <br>
-    <span>Things that happened yesterday</span>
-    <table>
-      <tr>
-        <td>
-          Income:
-        </td>
-        <td>
-          {{characterService.dailyMoneyIn | bigNumber }} Taels
-        </td>
-      </tr>
-      <tr>
-        <td>
-          Expenses:
-        </td>
-        <td>
-          {{characterService.dailyMoneyOut | bigNumber }} Taels
-        </td>
-      </tr>
-      <tr>
-        <td>
-          Food items you ate:
-        </td>
-        <td>
-          {{inventoryService.foodEatenToday | bigNumber }}
-        </td>
-      </tr>
-      <tr>
-        <td>
-          Meals you ate:
-        </td>
-        <td>
-          {{inventoryService.mealsEatenToday | bigNumber }}
-        </td>
-      </tr>
-      <tr>
-        <td>
-          Food items your followers ate:
-        </td>
-        <td>
-          {{followersService.foodEatenToday | bigNumber }}
-        </td>
-      </tr>
-      @for (item of inventoryService.newItemsToday | keyvalue; track item.key) {
+    <div>
+      <input
+      type="checkbox"
+      (change)="showDailyStatistics = !showDailyStatistics"
+      id="showDailyStatisticsCheckbox"
+      [checked]="showDailyStatistics"
+      />
+      <label for="hideLockedActivities">
+          <span>Show daily activity statistics (pausing strongly recommended)</span>
+      </label>
+    </div>
+
+    @if (showDailyStatistics){
+      <span>Things that happened yesterday</span>
+      <table>
         <tr>
           <td>
-            New {{item.key}} items:
+            Income:
           </td>
           <td>
-            {{ item.value }}
+            {{characterService.dailyMoneyIn | bigNumber }} Taels
           </td>
         </tr>
-      }
-      @for (item of inventoryService.soldItemsToday | keyvalue; track item.key) {
         <tr>
           <td>
-            Sold {{item.key}} items:
+            Expenses:
           </td>
           <td>
-            {{ item.value }}
+            {{characterService.dailyMoneyOut | bigNumber }} Taels
           </td>
         </tr>
-      }
-      @for (item of inventoryService.usedItemsToday | keyvalue; track item.key) {
         <tr>
           <td>
-            Used {{item.key}} items:
+            Food items you ate:
           </td>
           <td>
-            {{ item.value }}
+            {{inventoryService.foodEatenToday | bigNumber }}
           </td>
         </tr>
-      }
-    </table>
-    <br>
+        <tr>
+          <td>
+            Meals you ate:
+          </td>
+          <td>
+            {{inventoryService.mealsEatenToday | bigNumber }}
+          </td>
+        </tr>
+        <tr>
+          <td>
+            Food items your followers ate:
+          </td>
+          <td>
+            {{followersService.foodEatenToday | bigNumber }}
+          </td>
+        </tr>
+        @for (item of inventoryService.newItemsToday | keyvalue; track item.key) {
+          <tr>
+            <td>
+              New {{item.key}} items:
+            </td>
+            <td>
+              {{ item.value }}
+            </td>
+          </tr>
+        }
+        @for (item of inventoryService.soldItemsToday | keyvalue; track item.key) {
+          <tr>
+            <td>
+              Sold {{item.key}} items:
+            </td>
+            <td>
+              {{ item.value }}
+            </td>
+          </tr>
+        }
+        @for (item of inventoryService.usedItemsToday | keyvalue; track item.key) {
+          <tr>
+            <td>
+              Used {{item.key}} items:
+            </td>
+            <td>
+              {{ item.value }}
+            </td>
+          </tr>
+        }
+      </table>
+      <br>
+    }
+    @else {
+      <br>
+    }
     <span>Game Engine Performance</span>
     <table>
       <tr>

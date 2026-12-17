@@ -479,6 +479,11 @@ export class InventoryService {
   }
 
   updateDisplayValues() {
+    // sanity check that selectedItem is actually in the inventory
+    if (!this.itemStacks.includes(this.selectedItem)) {
+      this.selectedItem = this.getEmptyItemStack();
+    }
+
     if (this.selectedItem.item) {
       this.displaySelectedItem.name.set(this.selectedItem.item.name);
       this.displaySelectedItem.description.set(this.selectedItem.item.description);
