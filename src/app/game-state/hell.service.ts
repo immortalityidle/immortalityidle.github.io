@@ -119,6 +119,9 @@ export class HellService {
       if (hell.dailyEffect && !this.completedHellTasks.includes(hell.location)) {
         hell.dailyEffect();
       }
+      if (this.characterService.status.health.value <= 0) {
+        this.beaten = true;
+      }
       if (this.beaten || this.battleService?.beaten) {
         this.beaten = false;
         this.logService.injury(

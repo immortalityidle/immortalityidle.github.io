@@ -311,18 +311,32 @@ export class StoreService {
           itemStack.item.subtype === 'wood' &&
           itemStack.item.value >= minimumGemValue
       );
-      return (
+      if (
         metalGemStack !== undefined &&
         earthGemStack !== undefined &&
         waterGemStack !== undefined &&
         fireGemStack !== undefined &&
         woodGemStack !== undefined
-      );
+      ) {
+        metalGemStack.quantity--;
+        earthGemStack.quantity--;
+        waterGemStack.quantity--;
+        fireGemStack.quantity--;
+        woodGemStack.quantity--;
+        return true;
+      } else {
+        return false;
+      }
     } else {
       const gemStack = this.inventoryService.itemStacks.find(
         itemStack => itemStack.item?.type === LOOT_TYPE_GEM && itemStack.item.value >= minimumGemValue
       );
-      return gemStack !== undefined;
+      if (gemStack !== undefined) {
+        gemStack.quantity--;
+        return true;
+      } else {
+        return false;
+      }
     }
     return false;
   }

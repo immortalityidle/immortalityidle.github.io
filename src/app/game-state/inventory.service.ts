@@ -1871,7 +1871,7 @@ export class InventoryService {
             const rotatedArray = [...quantityArray.slice(-rotations), ...quantityArray.slice(0, -rotations)];
             this.craftInputRotations[rotationId] = (this.craftInputRotations[rotationId] || 0) + 1;
             for (let i = 0; i < matchingInputSlots.length && i < rotatedArray.length; i++) {
-              this.loadWorstationInput(
+              this.loadWorkstationInput(
                 item,
                 matchingInputSlots[i],
                 matchingWorkstationIndex[i],
@@ -1881,7 +1881,7 @@ export class InventoryService {
             }
             return -1;
           } else {
-            this.loadWorstationInput(
+            this.loadWorkstationInput(
               item,
               matchingInputSlots[0],
               matchingWorkstationIndex[0],
@@ -2151,7 +2151,7 @@ export class InventoryService {
     return firstStack;
   }
 
-  loadWorstationInput(
+  loadWorkstationInput(
     item: Item,
     inputItemStack: ItemStack,
     workstationIndex: number,
