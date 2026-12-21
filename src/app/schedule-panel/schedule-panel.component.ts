@@ -1,7 +1,7 @@
-import { Component, forwardRef, inject } from '@angular/core';
+import { Component, forwardRef, inject, Injector } from '@angular/core';
 import { ActivityService } from '../game-state/activity.service';
 import { ActivityLoopEntry, ActivityType } from '../game-state/activity';
-import { CharacterService } from '../game-state/character.service';
+import { CharacterService, StatusType } from '../game-state/character.service';
 import { MainLoopService } from '../game-state/main-loop.service';
 import { TimeOptionsPanelComponent } from '../time-options-panel/time-options-panel.component';
 import { MatDialog } from '@angular/material/dialog';
@@ -13,6 +13,7 @@ import { MatIcon } from '@angular/material/icon';
 import { NgClass } from '@angular/common';
 import { TooltipDirective } from '../tooltip/tooltip.directive';
 import { AppService } from '../app.service';
+import { BigNumberPipe, DisplayPricePipe } from '../pipes';
 
 @Component({
   selector: 'app-schedule-panel',
@@ -32,6 +33,8 @@ export class SchedulePanelComponent {
   protected battleService = inject(BattleService);
   protected characterService = inject(CharacterService);
   protected mainLoopService = inject(MainLoopService);
+  private bigNumberPipe: BigNumberPipe;
+  private displayPrice: DisplayPricePipe;
 
   unlockFastSpeed = false;
   unlockFasterSpeed = false;
@@ -39,7 +42,10 @@ export class SchedulePanelComponent {
   dragPositionX = 0;
   dragPositionY = 0;
 
-  constructor(private gameStateService: GameStateService, private dialog: MatDialog) {}
+  constructor(private injector: Injector, private gameStateService: GameStateService, private dialog: MatDialog) {
+    this.bigNumberPipe = this.injector.get(BigNumberPipe);
+    this.displayPrice = this.injector.get(DisplayPricePipe);
+  }
 
   scheduleOptions() {
     this.dialog.open(TimeOptionsPanelComponent, {
@@ -195,6 +201,19 @@ export class SchedulePanelComponent {
     }
     let bodyString = activity.description[activity.level] + '\n\n' + activity.consequenceDescription[activity.level];
     bodyString += this.activityService.getYinYangDescription(activity.yinYangEffect[activity.level]);
+    const resourceUse = activity.resourceUse[activity.level];
+    for (const key in resourceUse) {
+      let value = resourceUse[key as StatusType] || 0;
+      if (key === 'qi' && this.characterService.qiCompressionLevel > 0) {
+        value /= this.characterService.qiCompressionLevel + 1;
+      }
+      bodyString += '\nUses ' + this.bigNumberPipe.transform(value) + ' ' + key + '.';
+    }
+    if (activity.moneyCost[activity.level] !== 0) {
+      bodyString += '\n\nCosts ' + this.displayPrice.transform(activity.moneyCost[activity.level]) + ' taels.';
+    }
+    bodyString += this.activityService.getYinYangDescription(activity.yinYangEffect[activity.level]);
+
     if (activity.projectionOnly) {
       bodyString +=
         '\n\nThis activity can only be performed by a spiritual projection of yourself back in the mortal realm.';

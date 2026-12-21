@@ -105,6 +105,7 @@ export interface FollowersProperties {
   followerTrainingIndex: number;
   petTrainingIndex: number;
   maxFollowerLevel: number;
+  maxPetLevel: number;
   sectName: string;
   hq: HQType;
   hqInputs: ItemStack[];
@@ -190,6 +191,7 @@ export class FollowersService {
   followerTrainingIndex = 0;
   petTrainingIndex = 0;
   maxFollowerLevel = 100;
+  maxPetLevel = 100;
   sectName = this.generateSectName();
   hq = HQType.GatheringField;
   menagerie: Menagerie = {
@@ -1376,6 +1378,10 @@ export class FollowersService {
         this.maxFollowerLevel += Math.floor(10 * Math.log2(value - 8));
       }
     }
+    this.maxPetLevel = this.maxFollowerLevel;
+    if (this.menagerieUnlocked) {
+      this.maxPetLevel += this.menagerie.maxLevelIncrease;
+    }
 
     this.followerCap = Math.floor(this.followerCap);
     this.petsCap = Math.floor(this.petsCap);
@@ -1657,6 +1663,7 @@ export class FollowersService {
       followerTrainingIndex: this.followerTrainingIndex,
       petTrainingIndex: this.petTrainingIndex,
       maxFollowerLevel: this.maxFollowerLevel,
+      maxPetLevel: this.maxPetLevel,
       sectName: this.sectName,
       hq: this.hq,
       hqInputs: this.hqInputs,
@@ -1704,6 +1711,7 @@ export class FollowersService {
     this.followerTrainingIndex = properties.followerTrainingIndex;
     this.petTrainingIndex = properties.petTrainingIndex;
     this.maxFollowerLevel = properties.maxFollowerLevel;
+    this.maxPetLevel = properties.maxPetLevel;
     this.sectName = properties.sectName;
     this.hq = properties.hq;
     this.hqUnlocked = properties.hqUnlocked;
@@ -2147,8 +2155,8 @@ export class FollowersService {
     }
     const startingIndex = index;
     let maxLevel = this.maxFollowerLevel;
-    if (this.menagerieUnlocked && pet) {
-      maxLevel += this.menagerie.maxLevelIncrease;
+    if (pet) {
+      maxLevel = this.maxPetLevel;
     }
     while (followerList[index].power >= maxLevel) {
       index++;
@@ -2172,8 +2180,8 @@ export class FollowersService {
 
   levelUp(follower: Follower) {
     let maxLevel = this.maxFollowerLevel;
-    if (this.menagerieUnlocked && follower.pet) {
-      maxLevel += this.menagerie.maxLevelIncrease;
+    if (follower.pet) {
+      maxLevel = this.maxPetLevel;
     }
 
     while (follower.experience > follower.power * 1000 && follower.power < maxLevel) {

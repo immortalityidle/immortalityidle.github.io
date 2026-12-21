@@ -38,7 +38,7 @@
             {{follower.power}}
           </span>
           <span class="followerCell" >
-            @if (follower.power < followerService.maxFollowerLevel){
+            @if (follower.power < followerService.maxPetLevel){
               {{follower.experience || 0}} / {{follower.power * 1000}}
             }
             @else {

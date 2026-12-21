@@ -1053,6 +1053,7 @@ export class GameStateService {
       followerTrainingIndex: props?.followerTrainingIndex || 0,
       petTrainingIndex: props?.petTrainingIndex || 0,
       maxFollowerLevel: props?.maxFollowerLevel || 100,
+      maxPetLevel: props?.maxPetLevel || 100,
       sectName: props?.sectName || 'Verdant Waters Sect',
       hq: props?.hq || HQType.GatheringField,
       hqInputs: props?.hqInputs || [],
