@@ -610,6 +610,11 @@ export class LocationService {
     this.mainLoopService.reincarnateSubject.subscribe(() => {
       this.notifiedLocations = [];
       this.updateLocations();
+      // check to make sure the location we are in is still accessible. If not, move.
+      const loc = this.locationMap[this.location];
+      if (this.currentRealm === Realm.MortalRealm && !loc.unlock()) {
+        this.setLocation(LocationType.SmallTown);
+      }
     });
   }
 
